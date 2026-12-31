@@ -686,32 +686,35 @@
         </g>
       </symbol>
 
-      <!-- Official Dafiqian Rupee Monogram Symbol -->
+      <!-- Official Dafiqian Currency Monogram Symbol -->
       <symbol id="dfr-symbol" viewBox="0 0 100 120">
         <path d="M 46,10 L 50,110" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" />
         <path d="M 28,28 L 56,28 C 82,28 84,56 54,56 L 20,56 C 24,80 34,90 49,95" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
         <path d="M 64,95 L 67,108" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
       </symbol>
-
-      <!-- Ashoka Tribute Emblem -->
-      <symbol id="ashoka-emblem" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="5" />
-        <circle cx="60" cy="60" r="10" fill="currentColor" />
-        <g stroke="currentColor" stroke-width="3">
-          <line x1="60" y1="8" x2="60" y2="112" />
-          <line x1="8" y1="60" x2="112" y2="60" />
-          <line x1="23" y1="23" x2="97" y2="97" />
-          <line x1="97" y1="23" x2="23" y2="97" />
-          <line x1="60" y1="8" x2="60" y2="112" transform="rotate(22.5 60 60)" />
-          <line x1="8" y1="60" x2="112" y2="60" transform="rotate(22.5 60 60)" />
-          <line x1="23" y1="23" x2="97" y2="97" transform="rotate(22.5 60 60)" />
-          <line x1="97" y1="23" x2="23" y2="97" transform="rotate(22.5 60 60)" />
-        </g>
-      </symbol>
     </defs>
   </svg>
 
   <div id="scroll-progress"></div>
+
+  <!-- Top Fictional Simulation Disclaimer Banner -->
+  <div id="top-disclaimer" role="alert" style="background:#d81b43;color:#FFFFFF;padding:10px 18px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.45;position:relative;z-index:1100;border-bottom:2px solid #a61232;">
+    ⚠ FICTIONAL DISCLAIMER: DAFIQSTAN is a 100% fictional nation created solely for simulation, educational, and entertainment purposes. Not affiliated with any real-world government. Do not enter real personal or government ID data.
+  </div>
+
+  <!-- Fictional DAFIQSTAN Time Bar -->
+  <div id="dfq-time-bar" style="background:#0a1f44;color:#FFFFFF;padding:7px 18px;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.12);position:relative;z-index:1050;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="color:var(--gold-soft);letter-spacing:0.08em;text-transform:uppercase;font-size:10.5px;">DAFIQSTAN Standard Time (DST)</span>
+        <span id="dfq-clock-display" style="font-family:var(--mono);font-size:12.5px;font-weight:800;">Day 1 · 08:00 AM</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="dfq-salary-pill" style="font-size:11px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,0.12);color:#F3D26B;">No Job Registered</span>
+        <span style="font-size:10.5px;color:rgba(255,255,255,0.68);">1 sec = 1 min</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Sticky Header -->
   <header class="site-header">
@@ -725,8 +728,10 @@
         <a href="#about">About</a>
         <a href="#identity">Identity</a>
         <a href="#economy">Economy</a>
-        <a href="#finance">DRB &amp; DPI</a>
+        <a href="#finance">DCB &amp; DPI</a>
         <a href="#db-account">DB Account</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#stocks">Stocks</a>
         <a href="#transport">Transport</a>
         <a href="#citizenship">Citizenship</a>
         <a href="#government">Government</a>
@@ -753,8 +758,10 @@
       <a href="#about">About &amp; Map</a>
       <a href="#identity">Identity &amp; Anthem</a>
       <a href="#economy">Economy &amp; Note</a>
-      <a href="#finance">DRB &amp; DPI</a>
+      <a href="#finance">DCB &amp; DPI</a>
       <a href="#db-account">DB Account</a>
+      <a href="#jobs">Jobs &amp; Salary</a>
+      <a href="#stocks">Stock Market (DSX)</a>
       <a href="#transport">Transport &amp; License</a>
       <a href="#citizenship">Citizenship</a>
       <a href="#government">Government</a>
@@ -769,11 +776,11 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <span class="badge badge-crimson">Official Sovereign Portal · Pacific Ocean, near India</span>
+            <span class="badge badge-crimson">Fictional Sovereign Portal · Pacific Ocean</span>
             <h1>DAFIQSTAN</h1>
-            <div class="hero-motto">“Satyamev Dafiqa Jayatev”</div>
+            <div class="hero-motto">“FREEDOM UNITY PROSPERITY”</div>
             <p class="section-lead" style="margin-bottom:26px;">
-              Built by resilience, united on the open ocean, and powered by a modern sovereign financial ecosystem. Welcome to the official national identity, banking, transport, and citizenship portal for all <strong>18 Million Dafiqians</strong>.
+              Built by resilience, united on the open ocean, and powered by a modern sovereign financial ecosystem. Welcome to the fictional national identity, banking, transport, and citizenship portal for all <strong>18 Million Dafiqians</strong>.
             </p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
               <a href="#citizenship" class="btn btn-primary">Apply for Citizenship</a>
@@ -786,7 +793,7 @@
               <svg viewBox="0 0 900 600"><use href="#dafiqstan-flag"/></svg>
             </div>
             <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--text-subtle);">
-              <span>Official National Flag of DAFIQSTAN</span>
+              <span>Fictional National Flag of DAFIQSTAN</span>
               <span>Capital: <strong>DAFIQABHYAM</strong></span>
             </div>
           </div>
@@ -796,7 +803,7 @@
           <div class="fact-card"><div class="label">Capital City</div><div class="val">DAFIQABHYAM</div></div>
           <div class="fact-card"><div class="label">Population</div><div class="val">18 Million Dafiqians</div></div>
           <div class="fact-card"><div class="label">Total Area</div><div class="val">412,000 sq km</div></div>
-          <div class="fact-card"><div class="label">Exchange Rate</div><div class="val">1 ≈ ₹2,230 INR</div></div>
+          <div class="fact-card"><div class="label">Exchange Rate</div><div class="val">1 = 25.00 GTU</div></div>
         </div>
       </div>
     </section>
@@ -812,33 +819,33 @@
 
         <div class="grid-3" style="margin-top:28px;">
           <div class="fact-card"><div class="label">Capital City</div><div class="val">DAFIQABHYAM</div></div>
-          <div class="fact-card"><div class="label">Official Language</div><div class="val">DAFIQIAN Language</div></div>
+          <div class="fact-card"><div class="label">Fictional Language</div><div class="val">DAFIQIAN Language</div></div>
           <div class="fact-card"><div class="label">National Anthem</div><div class="val">DAFIQABHAYM</div></div>
           <div class="fact-card"><div class="label">Total Area</div><div class="val">412,000 sq km</div></div>
-          <div class="fact-card"><div class="label">Location</div><div class="val">Pacific Ocean, near India</div></div>
+          <div class="fact-card"><div class="label">Location</div><div class="val">Pacific Ocean</div></div>
           <div class="fact-card"><div class="label">Population</div><div class="val">18 Million Dafiqians</div></div>
         </div>
 
-        <!-- Strictly Read-Only Official National Map -->
+        <!-- Strictly Read-Only Fictional National Map -->
         <div id="map" class="card" style="margin-top:28px;">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
-              <span class="badge badge-navy">Official Territory</span>
-              <h3 style="margin:8px 0 4px;font-size:24px;">Official National Map</h3>
-              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Pacific Ocean, near India · 412,000 sq km · Capital: DAFIQABHYAM</p>
+              <span class="badge badge-navy">Fictional Territory</span>
+              <h3 style="margin:8px 0 4px;font-size:24px;">Fictional National Map</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Pacific Ocean · 412,000 sq km · Capital: DAFIQABHYAM</p>
             </div>
-            <span class="badge badge-soft">Read-Only Official Asset</span>
+            <span class="badge badge-soft">Read-Only Fictional Asset</span>
           </div>
           <div class="media-frame map-ratio">
-            <img id="officialMapImg" src="map.jpg" alt="Official Map of DAFIQSTAN" onerror="this.style.display='none'; var fb=document.getElementById('mapFallback'); if(fb){fb.style.display='flex';}" />
+            <img id="officialMapImg" src="map.jpg" alt="Fictional Map of DAFIQSTAN" onerror="this.style.display='none'; var fb=document.getElementById('mapFallback'); if(fb){fb.style.display='flex';}" />
             <div id="mapFallback" class="media-fallback" style="display:none;">
               <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--navy);opacity:0.7;">
                 <path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/>
                 <path d="M9 4v14M15 6v14"/>
               </svg>
-              <div style="font-size:17px;font-weight:800;">Official Map Placeholder — Place <code style="font-family:var(--mono);">map.jpg</code> here</div>
+              <div style="font-size:17px;font-weight:800;">Fictional Map Placeholder — Place <code style="font-family:var(--mono);">map.jpg</code> here</div>
               <div style="font-size:13px;color:var(--text-muted);max-width:520px;">
-                Location: <strong>Pacific Ocean, near India</strong> · Total Area: <strong>412,000 sq km</strong> · Capital: <strong>DAFIQABHYAM</strong>
+                Location: <strong>Pacific Ocean</strong> · Total Area: <strong>412,000 sq km</strong> · Capital: <strong>DAFIQABHYAM</strong>
               </div>
             </div>
           </div>
@@ -876,12 +883,12 @@
           </div>
         </div>
 
-        <div class="grid-3" style="margin-top:24px;">
+        <div class="grid-2" style="margin-top:24px;">
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
               <span class="badge badge-navy">Currency Symbol</span>
-              <h3 style="margin:10px 0 6px;">Dafiqian Rupee Monogram</h3>
-              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Our sovereign currency mark used across DRB banknotes, DPI, DPay, and digital accounts.</p>
+              <h3 style="margin:10px 0 6px;">DAFIQIAN CURRENCY Monogram</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Our sovereign currency mark used across DCB banknotes, DPI, DPay, and digital accounts.</p>
             </div>
             <div style="width:92px;height:106px;color:var(--navy);padding:12px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--border);">
               <svg viewBox="0 0 100 120" width="68" height="82"><use href="#dfr-symbol"/></svg>
@@ -890,21 +897,10 @@
 
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
-              <span class="badge badge-gold">India Tribute</span>
-              <h3 style="margin:10px 0 6px;">The Ashoka Emblem</h3>
-              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Featured proudly on Dafiqian currency to honor the deep, respectful friendship between DAFIQSTAN and India.</p>
-            </div>
-            <div style="width:92px;height:92px;color:#0F2B52;padding:12px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--border);">
-              <svg viewBox="0 0 120 120" width="68" height="68"><use href="#ashoka-emblem"/></svg>
-            </div>
-          </div>
-
-          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-            <div>
               <span class="badge badge-crimson">National Anthem</span>
               <h3 style="margin:10px 0 4px;">DAFIQABHAYM</h3>
-              <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted);">Official audio track loaded from <code style="font-family:var(--mono);">anthem.mp3</code>.</p>
-              <!-- Place anthem.mp3 in the same folder as index.html to play the official national anthem automatically. -->
+              <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted);">Fictional audio track loaded from <code style="font-family:var(--mono);">anthem.mp3</code>.</p>
+              <!-- Place anthem.mp3 in the same folder as index.html to play the fictional national anthem automatically. -->
               <audio id="anthemAudio" src="anthem.mp3" preload="metadata"></audio>
               <canvas id="anthem-canvas" width="480" height="82"></canvas>
               <div style="margin-top:10px;display:grid;gap:6px;">
@@ -915,7 +911,7 @@
                 </div>
               </div>
               <div id="anthem-missing" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(216,27,67,0.08);border:1px solid rgba(216,27,67,0.2);font-size:12px;color:var(--text-muted);">
-                Place <code style="font-family:var(--mono);font-weight:700;">anthem.mp3</code> in the same folder as <code style="font-family:var(--mono);">index.html</code> to play the official national anthem.
+                Place <code style="font-family:var(--mono);font-weight:700;">anthem.mp3</code> in the same folder as <code style="font-family:var(--mono);">index.html</code> to play the fictional national anthem.
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -933,22 +929,22 @@
       <div class="container">
         <div class="eyebrow">Economy &amp; Currency</div>
         <h2 class="section-title">Strong currency. Clear value.</h2>
-        <p class="section-lead">The official currency is the <strong>Dafiqian Rupee</strong>, anchored at <strong>1 Dafiqian Rupee ≈ ₹2,230 Indian Rupees (INR)</strong> and backed by the Dafiqian Reserve Bank (DRB).</p>
+        <p class="section-lead">The fictional currency is the <strong>DAFIQIAN CURRENCY</strong>, anchored at <strong>1 DAFIQIAN CURRENCY = 25.00 GTU (Global Trade Units)</strong> and backed by the Dafiqian Central Bank (DCB).</p>
 
         <div class="grid-2" style="margin-top:32px;align-items:start;">
           <!-- Bidirectional Currency Converter -->
           <div class="card">
             <h3 style="margin:0 0 6px;font-size:21px;">Live Currency Converter</h3>
-            <p style="margin:0 0 18px;font-size:13px;color:var(--text-muted);">Official rate: <strong>1 Dafiqian Rupee = ₹2,230 INR</strong></p>
+            <p style="margin:0 0 18px;font-size:13px;color:var(--text-muted);">Fictional rate: <strong>1 DAFIQIAN CURRENCY = 25.00 GTU</strong></p>
             <div style="display:grid;gap:14px;">
               <div>
-                <label class="field-label" for="conv-dfr">Dafiqian Rupees (DFR)</label>
+                <label class="field-label" for="conv-dfr">DAFIQIAN CURRENCY (DFR)</label>
                 <input id="conv-dfr" class="form-input" type="number" min="0" step="any" value="50" style="font-family:var(--mono);font-size:18px;font-weight:700;" />
               </div>
               <div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-subtle);">⇅ Instant Conversion</div>
               <div>
-                <label class="field-label" for="conv-inr">Indian Rupees (INR ₹)</label>
-                <input id="conv-inr" class="form-input" type="number" min="0" step="any" value="111500" style="font-family:var(--mono);font-size:18px;font-weight:700;" />
+                <label class="field-label" for="conv-gtu">Global Trade Units (GTU)</label>
+                <input id="conv-gtu" class="form-input" type="number" min="0" step="any" value="1250" style="font-family:var(--mono);font-size:18px;font-weight:700;" />
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary btn-sm conv-preset" data-dfr="1">1 DFR</button>
@@ -959,36 +955,36 @@
             </div>
           </div>
 
-          <!-- Strictly Read-Only Official 50 Dafiqian Rupee Banknote -->
+          <!-- Strictly Read-Only Fictional 50 DAFIQIAN CURRENCY Banknote -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
-              <h3 style="margin:0;font-size:20px;">Official 50 Dafiqian Rupee Note</h3>
-              <span class="badge badge-soft">Read-Only Official Asset</span>
+              <h3 style="margin:0;font-size:20px;">Fictional 50 DAFIQIAN CURRENCY Note</h3>
+              <span class="badge badge-soft">Read-Only Fictional Asset</span>
             </div>
             <div class="media-frame note-ratio">
-              <img id="officialNoteImg" src="note.jpg" alt="50 Dafiqian Rupee Banknote" onerror="this.style.display='none'; var fb=document.getElementById('noteFallback'); if(fb){fb.style.display='flex';}" />
+              <img id="officialNoteImg" src="note.jpg" alt="50 DAFIQIAN CURRENCY Banknote" onerror="this.style.display='none'; var fb=document.getElementById('noteFallback'); if(fb){fb.style.display='flex';}" />
               <div id="noteFallback" class="media-fallback" style="display:none;">
                 <div style="display:flex;align-items:center;gap:10px;color:var(--navy);">
                   <svg viewBox="0 0 100 120" width="28" height="34"><use href="#dfr-symbol"/></svg>
-                  <strong style="font-size:22px;">50 Dafiqian Rupees</strong>
+                  <strong style="font-size:22px;">50 DAFIQIAN CURRENCY</strong>
                 </div>
                 <div style="font-size:13px;color:var(--text-muted);">
-                  ≈ <strong>₹111,500 INR</strong> · Serial: <code style="font-family:var(--mono);">8DFQ 327098</code><br/>
-                  <strong>Dafiqian Reserve Bank</strong> · Governor Signature · <strong>Ashoka Emblem</strong>
+                  ≈ <strong>1,250.00 GTU</strong> · Serial: <code style="font-family:var(--mono);">8DFQ 327098</code><br/>
+                  <strong>Dafiqian Central Bank</strong> · Governor Signature
                 </div>
-                <div style="font-size:11px;color:var(--text-subtle);">Place official note image at <code style="font-family:var(--mono);">note.jpg</code></div>
+                <div style="font-size:11px;color:var(--text-subtle);">Place fictional note image at <code style="font-family:var(--mono);">note.jpg</code></div>
               </div>
             </div>
             <div style="margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--text-muted);">
               <span>Serial: <code style="font-family:var(--mono);font-weight:700;">8DFQ 327098</code></span>
-              <span>Value: <strong>₹111,500 INR</strong></span>
+              <span>Value: <strong>1,250.00 GTU</strong></span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. DRB & DIGITAL FINANCE + D-R CODE GENERATOR -->
+    <!-- 5. DCB & DIGITAL FINANCE + D-R CODE GENERATOR -->
     <section id="finance">
       <div class="container">
         <div class="eyebrow">Central Bank &amp; Digital Finance</div>
@@ -997,8 +993,8 @@
 
         <div class="grid-4" style="margin-top:32px;">
           <div class="card" style="padding:20px;">
-            <span class="badge badge-navy">DRB</span>
-            <h3 style="margin:10px 0 6px;font-size:17px;">Dafiqian Reserve Bank</h3>
+            <span class="badge badge-navy">DCB</span>
+            <h3 style="margin:10px 0 6px;font-size:17px;">Dafiqian Central Bank</h3>
             <p style="margin:0;font-size:13px;color:var(--text-muted);">The central monetary authority governing currency issuance, reserves, and banking stability.</p>
           </div>
           <div class="card" style="padding:20px;">
@@ -1030,7 +1026,7 @@
                   <input id="dr-handle" class="form-input" type="text" value="dpay@dafiqstan" />
                 </div>
                 <div>
-                  <label class="field-label" for="dr-amount">Amount (Dafiqian Rupees, optional)</label>
+                  <label class="field-label" for="dr-amount">Amount (DAFIQIAN CURRENCY, optional)</label>
                   <input id="dr-amount" class="form-input" type="number" min="0" step="any" value="25" />
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1050,17 +1046,17 @@
       </div>
     </section>
 
-    <!-- 6. DB ACCOUNT (DAFIQIAN BANK ACCOUNT) -->
+    <!-- 6. DB ACCOUNT (DAFIQIAN CENTRAL BANK ACCOUNT) -->
     <section id="db-account" class="section-alt">
       <div class="container">
         <div class="eyebrow">Personal Banking</div>
         <h2 class="section-title">Your DB Account.</h2>
-        <p class="section-lead">Open your Dafiqian Bank account directly in the browser, manage your virtual debit card, deposit funds, send via DPay/DPI, and download your statement.</p>
+        <p class="section-lead">Open your Dafiqian Central Bank account directly in the browser, manage your virtual debit card, deposit funds, send via DPay/DPI, and download your statement.</p>
 
         <!-- Empty State: Create DB Account -->
         <div id="db-create-view" class="card" style="margin-top:28px;max-width:620px;">
-          <h3 style="margin:0 0 6px;font-size:22px;">Open a Dafiqian Bank Account</h3>
-          <p style="margin:0 0 18px;font-size:13.5px;color:var(--text-muted);">Saved locally in your browser via <code style="font-family:var(--mono);">localStorage</code>. Starts with a welcome balance of <strong>10 Dafiqian Rupees (₹22,300 INR)</strong>.</p>
+          <h3 style="margin:0 0 6px;font-size:22px;">Open a Dafiqian Central Bank Account</h3>
+          <p style="margin:0 0 18px;font-size:13.5px;color:var(--text-muted);">Saved locally in your browser via <code style="font-family:var(--mono);">localStorage</code>. Starts with a welcome balance of <strong>10 DAFIQIAN CURRENCY (250.00 GTU)</strong>.</p>
           <form id="db-create-form" style="display:grid;gap:14px;">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
@@ -1096,7 +1092,7 @@
                 <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
                   <div style="display:flex;align-items:center;gap:8px;">
                     <span class="brand-flag" style="width:32px;height:21px;"><svg width="32" height="21"><use href="#dafiqstan-flag"/></svg></span>
-                    <strong style="letter-spacing:0.08em;font-size:13px;">DAFIQIAN BANK</strong>
+                    <strong style="letter-spacing:0.08em;font-size:13px;">DAFIQIAN CENTRAL BANK</strong>
                   </div>
                   <span id="db-status-badge" class="badge badge-green">Active</span>
                 </div>
@@ -1120,7 +1116,7 @@
                   <span id="db-bal-dfr" style="font-size:32px;font-weight:900;font-family:var(--mono);">10.00</span>
                   <span style="font-weight:800;color:var(--text-muted);">DFR</span>
                 </div>
-                <div id="db-bal-inr" style="font-size:14px;font-weight:650;color:var(--crimson);margin-bottom:16px;">≈ ₹22,300 INR</div>
+                <div id="db-bal-gtu" style="font-size:14px;font-weight:650;color:var(--crimson);margin-bottom:16px;">≈ 250.00 GTU</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button id="db-reveal-btn" type="button" class="btn btn-secondary btn-sm">Show Card #</button>
                   <button id="db-freeze-btn" type="button" class="btn btn-secondary btn-sm">Freeze Card</button>
@@ -1134,12 +1130,20 @@
             <div style="display:grid;gap:18px;">
               <!-- Quick Actions -->
               <div class="card">
-                <h3 style="margin:0 0 14px;font-size:19px;">Deposit or Send via DPay / DPI</h3>
+                <h3 style="margin:0 0 14px;font-size:19px;">Salary Deposit or Send via DPay / DPI</h3>
                 <div style="display:grid;gap:14px;">
-                  <form id="db-deposit-form" style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <input id="db-dep-amt" class="form-input" type="number" min="0.01" step="any" placeholder="Amount (DFR)" style="flex:1;min-width:140px;" required />
-                    <button type="submit" class="btn btn-primary btn-sm">Deposit</button>
-                  </form>
+                  <div style="padding:12px 14px;border-radius:12px;background:var(--bg-alt);border:1px solid var(--border);display:grid;gap:8px;">
+                    <div style="font-size:12.5px;color:var(--text-muted);">
+                      Infinite manual deposits are disabled. You can only deposit <strong>unclaimed salary</strong> earned from your registered fictional job every fictional day.
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                      <span id="db-unclaimed-label" style="font-family:var(--mono);font-size:14px;font-weight:800;color:var(--text);">Unclaimed Salary: 0.00 DFR</span>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button id="db-claim-salary-btn" type="button" class="btn btn-primary btn-sm">Claim Salary</button>
+                        <a href="#jobs" class="btn btn-secondary btn-sm">Jobs Portal</a>
+                      </div>
+                    </div>
+                  </div>
                   <form id="db-send-form" style="display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
                     <input id="db-send-to" class="form-input" type="text" placeholder="Recipient DPI handle (e.g., store@dpi)" required />
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1164,12 +1168,116 @@
       </div>
     </section>
 
+    <!-- 6B. FICTIONAL JOBS & CAREER PORTAL -->
+    <section id="jobs">
+      <div class="container">
+        <div class="eyebrow">Careers &amp; Employment</div>
+        <h2 class="section-title">Work &amp; earn in DAFIQSTAN.</h2>
+        <p class="section-lead">Register for a fictional job to earn a daily salary every fictional day in <strong>DAFIQSTAN Standard Time (DST)</strong>. Claim your earned salary directly into your <strong>DB Account</strong>.</p>
+
+        <div class="grid-2" style="margin-top:28px;align-items:start;">
+          <!-- Register for a Fictional Job -->
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">Register for a Fictional Job</h3>
+            <form id="job-form" style="display:grid;gap:12px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                  <label class="field-label" for="job-name" style="margin:0;">Applicant Name *</label>
+                  <button id="job-autofill-btn" type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:11px;">Auto-fill from Citizen ID</button>
+                </div>
+                <input id="job-name" class="form-input" type="text" placeholder="e.g., Aarav Sharma" required />
+              </div>
+              <div>
+                <label class="field-label" for="job-select">Select Role &amp; Daily Salary *</label>
+                <select id="job-select" class="form-input" required>
+                  <option value="Harbor Navigator|18">Harbor Navigator — 18.00 DFR / day</option>
+                  <option value="DCB Financial Analyst|32">DCB Financial Analyst — 32.00 DFR / day</option>
+                  <option value="DPI Systems Engineer|45">DPI Systems Engineer — 45.00 DFR / day</option>
+                  <option value="Outrigger EV Designer|38">Outrigger EV Designer — 38.00 DFR / day</option>
+                  <option value="DAFIQABHYAM Civil Officer|28">DAFIQABHYAM Civil Officer — 28.00 DFR / day</option>
+                  <option value="Solar Grid Technician|24">Solar Grid Technician — 24.00 DFR / day</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Register Job &amp; Start Earning</button>
+            </form>
+          </div>
+
+          <!-- Active Job & Payroll Status -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap;">
+              <h4 style="margin:0;font-size:17px;">Employment &amp; Payroll Status</h4>
+              <span id="job-status-badge" class="badge badge-soft">Unemployed</span>
+            </div>
+            <div id="job-empty-view" style="border:2px dashed var(--border-strong);border-radius:16px;padding:30px 18px;text-align:center;font-size:13.5px;color:var(--text-subtle);">
+              No fictional job registered yet. Choose a role on the left to start earning daily salary every fictional day.
+            </div>
+            <div id="job-active-view" style="display:none;gap:12px;">
+              <div style="padding:16px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--border);display:grid;gap:6px;">
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-subtle);">Registered Role</div>
+                <div id="job-role-title" style="font-size:20px;font-weight:850;">—</div>
+                <div style="font-size:13px;color:var(--text-muted);">Employee: <strong id="job-emp-name">—</strong></div>
+                <div style="font-size:13px;color:var(--crimson);font-weight:750;" id="job-daily-rate">0.00 DFR / fictional day</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="fact-card" style="padding:14px;">
+                  <div class="label">Unclaimed Salary</div>
+                  <div id="job-unclaimed-dfr" class="val" style="font-family:var(--mono);">0.00 DFR</div>
+                </div>
+                <div class="fact-card" style="padding:14px;">
+                  <div class="label">Days Accrued</div>
+                  <div id="job-days-accrued" class="val" style="font-family:var(--mono);">0 days</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="job-claim-btn" type="button" class="btn btn-crimson btn-sm">Deposit Salary to DB Account</button>
+                <button id="job-resign-btn" type="button" class="btn btn-secondary btn-sm">Resign Job</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6C. FICTIONAL STOCK MARKET (DSX) -->
+    <section id="stocks" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">Fictional Stock Exchange (DSX)</div>
+        <h2 class="section-title">Invest in DAFIQSTAN.</h2>
+        <p class="section-lead">Trade fictional shares of Dafiqian enterprises using your <strong>DB Account</strong> balance in <strong>DAFIQIAN CURRENCY (DFR)</strong>. Prices update live every few seconds in this simulation.</p>
+
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="fact-card">
+            <div class="label">DB Cash Available</div>
+            <div id="dsx-cash" class="val" style="font-family:var(--mono);">0.00 DFR</div>
+          </div>
+          <div class="fact-card">
+            <div class="label">Portfolio Value</div>
+            <div id="dsx-port-val" class="val" style="font-family:var(--mono);">0.00 DFR</div>
+          </div>
+          <div class="fact-card">
+            <div class="label">Market Status</div>
+            <div class="val" style="color:#047857;">● Open (Simulated)</div>
+          </div>
+        </div>
+
+        <div class="grid-2" id="dsx-market-grid" style="margin-top:24px;"></div>
+
+        <div class="card" style="margin-top:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <h4 style="margin:0;font-size:17px;">Your Stock Portfolio</h4>
+            <span id="dsx-holdings-count" class="badge badge-soft">0 shares</span>
+          </div>
+          <div id="dsx-portfolio" style="display:grid;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. TRANSPORT, VEHICLES & DRIVER'S LICENSE PORTAL -->
     <section id="transport">
       <div class="container">
         <div class="eyebrow">Transport &amp; Mobility</div>
         <h2 class="section-title">Roads, ports &amp; licensing.</h2>
-        <p class="section-lead">Issue a holographic <strong>Digital Driver's License</strong>, register vehicles for an official <strong>DFQ License Plate</strong>, or verify any locally saved record.</p>
+        <p class="section-lead">Issue a holographic <strong>Digital Driver's License</strong>, register vehicles for a fictional <strong>DFQ License Plate</strong>, or verify any locally saved record.</p>
 
         <div style="margin-top:28px;">
           <div class="tab-bar" role="tablist">
@@ -1256,7 +1364,7 @@
                   </div>
                   <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.75);position:relative;z-index:1;">
                     <span id="dl-card-addr">DAFIQABHYAM</span>
-                    <span>Satyamev Dafiqa Jayatev</span>
+                    <span>FREEDOM UNITY PROSPERITY</span>
                   </div>
                 </div>
               </div>
@@ -1345,7 +1453,7 @@
                 </div>
                 <div>
                   <label class="field-label" for="cit-origin">Country of Origin</label>
-                  <input id="cit-origin" class="form-input" type="text" placeholder="e.g., India" />
+                  <input id="cit-origin" class="form-input" type="text" placeholder="e.g., Pacific Islands" />
                 </div>
               </div>
               <div>
@@ -1394,10 +1502,10 @@
               <div style="margin-top:18px;display:grid;gap:6px;position:relative;z-index:1;">
                 <div id="cit-card-name" style="font-size:21px;font-weight:850;">—</div>
                 <div style="font-size:12px;color:rgba(255,255,255,0.82);">District: <strong id="cit-card-city">DAFIQABHYAM</strong> · DOB: <strong id="cit-card-dob">—</strong></div>
-                <div style="font-size:12px;color:rgba(255,255,255,0.82);">Official Language: <strong>DAFIQIAN Language</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.82);">Fictional Language: <strong>DAFIQIAN Language</strong></div>
               </div>
               <div style="margin-top:16px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.78);position:relative;z-index:1;">
-                <span>Satyamev Dafiqa Jayatev</span>
+                <span>FREEDOM UNITY PROSPERITY</span>
                 <span id="cit-card-issued">—</span>
               </div>
             </div>
@@ -1410,7 +1518,7 @@
     <section id="government">
       <div class="container">
         <div class="eyebrow">Government &amp; Foreign Affairs</div>
-        <h2 class="section-title">Democratic governance &amp; friendship with India.</h2>
+        <h2 class="section-title">Democratic governance &amp; diplomatic partnerships.</h2>
         <div class="grid-3" style="margin-top:26px;">
           <div class="card">
             <span class="badge badge-navy">Head of Government</span>
@@ -1419,13 +1527,13 @@
           </div>
           <div class="card">
             <span class="badge badge-gold">Political System</span>
-            <h3 style="margin:10px 0 6px;">Modeled After India</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">DAFIQSTAN follows a constitutional democratic framework inspired by India’s governance traditions and rule of law.</p>
+            <h3 style="margin:10px 0 6px;">Independent Parliamentary Republic</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">DAFIQSTAN follows an independent constitutional parliamentary framework grounded in civic participation and the rule of law.</p>
           </div>
           <div class="card">
             <span class="badge badge-crimson">Foreign Affairs</span>
-            <h3 style="margin:10px 0 6px;">Close Relations with India</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">DAFIQSTAN maintains very good diplomatic relations with India, honored on our national currency through the <strong>Ashoka emblem</strong>.</p>
+            <h3 style="margin:10px 0 6px;">International Relations</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">DAFIQSTAN builds cooperative Pacific trade corridors, maritime accords, and peaceful diplomatic ties with fictional partner states.</p>
           </div>
         </div>
 
@@ -1444,11 +1552,11 @@
           </div>
           <div class="acc-item">
             <button type="button" class="acc-trigger">
-              <span>Article II — Sovereign Currency &amp; DRB Mandate</span>
+              <span>Article III — Fictional Language &amp; National Symbols</span>
               <span class="acc-icon">+</span>
             </button>
             <div class="acc-body">
-              The <strong>Dafiqian Rupee</strong> (1 DFR ≈ ₹2,230 INR) is legal tender across DAFIQSTAN, regulated by the <strong>Dafiqian Reserve Bank (DRB)</strong> and settled via <strong>DPI</strong>, <strong>DPay</strong>, <strong>D-R Code</strong>, and <strong>D-YPTO</strong>.
+              The fictional language is <strong>DAFIQIAN Language</strong>. The national anthem is <strong>DAFIQABHAYM</strong>, and the national motto is <strong>“FREEDOM UNITY PROSPERITY.”</strong>
             </div>
           </div>
           <div class="acc-item">
@@ -1457,13 +1565,30 @@
               <span class="acc-icon">+</span>
             </button>
             <div class="acc-body">
-              The official language is <strong>DAFIQIAN Language</strong>. The national anthem is <strong>DAFIQABHAYM</strong>, and the national motto is <strong>“Satyamev Dafiqa Jayatev.”</strong>
+              The official language is <strong>DAFIQIAN Language</strong>. The national anthem is <strong>DAFIQABHAYM</strong>, and the national motto is <strong>“FREEDOM UNITY PROSPERITY.”</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- IMPORTANT DISCLAIMER SECTION -->
+  <section id="disclaimer" style="padding:40px 0 48px;">
+    <div class="container">
+      <div style="border:3px solid #d81b43;border-radius:var(--r-lg);background:rgba(216,27,67,0.08);padding:28px 30px;box-shadow:var(--shadow-md);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <span class="badge badge-crimson" style="font-size:12px;padding:6px 14px;background:#d81b43;color:#FFFFFF;">⚠ IMPORTANT DISCLAIMER</span>
+        </div>
+        <h3 style="margin:0 0 10px;font-size:20px;font-weight:900;letter-spacing:0.06em;text-transform:uppercase;color:#d81b43;">
+          Fictional Simulation Notice — Read Before Use
+        </h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.7;color:var(--text);font-weight:600;">
+          DISCLAIMER: DAFIQSTAN is a fictional nation created solely for the DAFIQSTAN simulation platform. All government ministries, fictional entities, policies, economic data, news reports, and fictional documents depicted on this site are simulated and entirely fictional, intended strictly for educational, analytical, or entertainment purposes. This website is not affiliated with any real-world government or state entity. Do not enter real-world government identification numbers or sensitive personal data on this site.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer>
@@ -1475,9 +1600,9 @@
             <span>DAFIQSTAN</span>
           </div>
           <p style="margin:0;font-size:13px;line-height:1.6;color:#94A3B8;">
-            Official National Identity, Banking, Transport &amp; Citizenship Portal.<br/>
-            Capital: <strong>DAFIQABHYAM</strong> · Pacific Ocean, near India.<br/>
-            Motto: <em>“Satyamev Dafiqa Jayatev”</em>
+            Fictional National Identity, Banking, Transport &amp; Citizenship Portal.<br/>
+            Capital: <strong>DAFIQABHYAM</strong> · Pacific Ocean.<br/>
+            Motto: <em>“FREEDOM UNITY PROSPERITY”</em>
           </p>
         </div>
         <div>
@@ -1492,7 +1617,7 @@
         <div>
           <h5>Services</h5>
           <ul>
-            <li><a href="#finance">DRB, DPI &amp; D-R Code</a></li>
+            <li><a href="#finance">DCB, DPI &amp; D-R Code</a></li>
             <li><a href="#transport">Transport &amp; Driver's License</a></li>
             <li><a href="#citizenship">Citizenship Portal</a></li>
             <li><a href="#laws">Laws &amp; Charter</a></li>
@@ -1512,7 +1637,7 @@
     (() => {
       'use strict';
 
-      const RATE = 2230;
+      const RATE = 25;
       const $ = (id) => document.getElementById(id);
 
       const store = {
@@ -1611,21 +1736,21 @@
 
       /* 3. Currency Converter */
       const dfrInput = $('conv-dfr');
-      const inrInput = $('conv-inr');
-      if (dfrInput && inrInput) {
+      const gtuInput = $('conv-gtu');
+      if (dfrInput && gtuInput) {
         dfrInput.addEventListener('input', () => {
           const v = parseFloat(dfrInput.value);
-          inrInput.value = isNaN(v) ? '' : Math.round(v * RATE);
+          gtuInput.value = isNaN(v) ? '' : (v * RATE).toFixed(2).replace(/\.00$/, '');
         });
-        inrInput.addEventListener('input', () => {
-          const v = parseFloat(inrInput.value);
+        gtuInput.addEventListener('input', () => {
+          const v = parseFloat(gtuInput.value);
           dfrInput.value = isNaN(v) ? '' : (v / RATE).toFixed(4).replace(/\.?0+$/, '');
         });
         document.querySelectorAll('.conv-preset').forEach(btn => {
           btn.addEventListener('click', () => {
             const d = parseFloat(btn.dataset.dfr);
             dfrInput.value = d;
-            inrInput.value = Math.round(d * RATE);
+            gtuInput.value = (d * RATE).toFixed(2).replace(/\.00$/, '');
           });
         });
       }
@@ -1832,9 +1957,332 @@
         return keys.length ? db[keys[keys.length - 1]] : null;
       }
 
-      /* 7. DB Account (Dafiqian Bank Account) */
+      /* 7. DB Account (Dafiqian Central Bank Account) */
       const DB_KEY = 'dafiqstan_db_account';
+      const JOB_KEY = 'dafiqstan_job';
+      const TIME_KEY = 'dafiqstan_fictional_time';
       let revealCard = false;
+
+      /* 7A. Fictional DAFIQSTAN Time (1 real second = 1 fictional minute) */
+      function getSimTime() {
+        const saved = store.get(TIME_KEY, null);
+        if (saved && typeof saved.day === 'number') return saved;
+        const init = { day: 1, minute: 480, lastReal: Date.now() }; // Starts Day 1 at 08:00 AM
+        store.set(TIME_KEY, init);
+        return init;
+      }
+
+      function formatDFQTime(day, minute) {
+        const m = Math.floor(minute) % 1440;
+        const hrs24 = Math.floor(m / 60);
+        const mins = m % 60;
+        const ampm = hrs24 >= 12 ? 'PM' : 'AM';
+        const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
+        return `Day ${day} · ${hrs12 < 10 ? '0' : ''}${hrs12}:${mins < 10 ? '0' : ''}${mins} ${ampm}`;
+      }
+
+      function accrueSalaryToDay(currentDay) {
+        const job = store.get(JOB_KEY, null);
+        if (!job) return;
+        const lastPaidDay = typeof job.lastPaidDay === 'number' ? job.lastPaidDay : currentDay;
+        const diff = currentDay - lastPaidDay;
+        if (diff > 0) {
+          job.unclaimed = (Number(job.unclaimed) || 0) + diff * Number(job.dailySalary);
+          job.daysAccrued = (Number(job.daysAccrued) || 0) + diff;
+          job.lastPaidDay = currentDay;
+          store.set(JOB_KEY, job);
+          showToast(`Payday! +${(diff * Number(job.dailySalary)).toFixed(2)} DFR earned for ${diff} fictional ${diff === 1 ? 'day' : 'days'}.`);
+        }
+      }
+
+      function tickFictionalClock() {
+        const t = getSimTime();
+        const now = Date.now();
+        const elapsedSec = Math.max(0, (now - t.lastReal) / 1000);
+        if (elapsedSec >= 1) {
+          // 1 real second = 1 fictional minute (1 fictional day = 24 real minutes)
+          t.minute += elapsedSec;
+          while (t.minute >= 1440) {
+            t.minute -= 1440;
+            t.day += 1;
+          }
+          t.lastReal = now;
+          store.set(TIME_KEY, t);
+          accrueSalaryToDay(t.day);
+          renderJob();
+        }
+        if ($('dfq-clock-display')) {
+          $('dfq-clock-display').textContent = formatDFQTime(t.day, t.minute);
+        }
+      }
+
+      function renderJob() {
+        const job = store.get(JOB_KEY, null);
+        const pill = $('dfq-salary-pill');
+        const badge = $('job-status-badge');
+        const empty = $('job-empty-view');
+        const active = $('job-active-view');
+        const unclaimedLabel = $('db-unclaimed-label');
+        const claimBtn = $('db-claim-salary-btn');
+
+        if (!job) {
+          if (pill) pill.textContent = 'No Job Registered';
+          if (badge) { badge.textContent = 'Unemployed'; badge.className = 'badge badge-soft'; }
+          if (empty) empty.style.display = 'block';
+          if (active) active.style.display = 'none';
+          if (unclaimedLabel) unclaimedLabel.textContent = 'Unclaimed Salary: 0.00 DFR';
+          if (claimBtn) claimBtn.disabled = true;
+          return;
+        }
+
+        const unclaimed = Number(job.unclaimed) || 0;
+        if (pill) pill.textContent = `${job.role} · ${unclaimed.toFixed(2)} DFR ready`;
+        if (badge) { badge.textContent = 'Employed'; badge.className = 'badge badge-green'; }
+        if (empty) empty.style.display = 'none';
+        if (active) active.style.display = 'grid';
+        if ($('job-role-title')) $('job-role-title').textContent = job.role;
+        if ($('job-emp-name')) $('job-emp-name').textContent = job.employee;
+        if ($('job-daily-rate')) $('job-daily-rate').textContent = `${Number(job.dailySalary).toFixed(2)} DFR / fictional day`;
+        if ($('job-unclaimed-dfr')) $('job-unclaimed-dfr').textContent = `${unclaimed.toFixed(2)} DFR`;
+        if ($('job-days-accrued')) $('job-days-accrued').textContent = `${job.daysAccrued || 0} days`;
+        if (unclaimedLabel) unclaimedLabel.textContent = `Unclaimed Salary: ${unclaimed.toFixed(2)} DFR`;
+        if (claimBtn) claimBtn.disabled = unclaimed <= 0;
+      }
+
+      function claimSalaryToDB() {
+        const job = store.get(JOB_KEY, null);
+        if (!job || !(Number(job.unclaimed) > 0)) {
+          showToast('No unclaimed salary yet — wait for the next fictional day');
+          return;
+        }
+        const acc = store.get(DB_KEY, null);
+        if (!acc) {
+          showToast('Open a DB Account first to deposit your salary');
+          return;
+        }
+        const amt = Number(job.unclaimed);
+        const t = getSimTime();
+        acc.balance += amt;
+        acc.txs.unshift({
+          label: `Salary Deposit (${job.role})`,
+          amt,
+          time: formatDFQTime(t.day, t.minute)
+        });
+        store.set(DB_KEY, acc);
+        job.unclaimed = 0;
+        job.daysAccrued = 0;
+        store.set(JOB_KEY, job);
+        renderJob();
+        renderDB();
+        showToast(`Deposited ${amt.toFixed(2)} DFR salary to DB Account`);
+      }
+
+      if ($('job-autofill-btn')) $('job-autofill-btn').addEventListener('click', () => {
+        const c = latestCitizen();
+        if (!c) { showToast('Apply for a Citizen ID first'); return; }
+        $('job-name').value = c.name;
+        showToast('Auto-filled from Citizen ID');
+      });
+
+      if ($('job-form')) $('job-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const employee = $('job-name').value.trim();
+        const parts = ($('job-select').value || '').split('|');
+        const role = parts[0] || 'Harbor Navigator';
+        const dailySalary = parseFloat(parts[1]) || 18;
+        const t = getSimTime();
+        store.set(JOB_KEY, {
+          employee,
+          role,
+          dailySalary,
+          unclaimed: 0,
+          daysAccrued: 0,
+          lastPaidDay: t.day
+        });
+        renderJob();
+        showToast(`Registered as ${role} (${dailySalary} DFR/day)`);
+      });
+
+      if ($('job-claim-btn')) $('job-claim-btn').addEventListener('click', claimSalaryToDB);
+      if ($('db-claim-salary-btn')) $('db-claim-salary-btn').addEventListener('click', claimSalaryToDB);
+      if ($('job-resign-btn')) $('job-resign-btn').addEventListener('click', () => {
+        store.remove(JOB_KEY);
+        renderJob();
+        showToast('Resigned from fictional job');
+      });
+
+      tickFictionalClock();
+      setInterval(tickFictionalClock, 1000);
+      renderJob();
+
+      /* 7B. Fictional Stock Market (DSX) */
+      const STOCKS_KEY = 'dafiqstan_stocks';
+      const PORT_KEY = 'dafiqstan_portfolio';
+      const DEFAULT_STOCKS = [
+        { symbol: 'DFQBANK', name: 'Dafiqian Central Holdings', sector: 'Finance', price: 12.50, change: 0, history: [12.10, 12.25, 12.18, 12.40, 12.35, 12.50] },
+        { symbol: 'OUTR', name: 'Outrigger Maritime EV', sector: 'Transport', price: 24.80, change: 0, history: [24.20, 24.55, 24.30, 24.90, 24.65, 24.80] },
+        { symbol: 'DPAYX', name: 'DPay Digital Networks', sector: 'Fintech', price: 18.20, change: 0, history: [18.50, 18.35, 18.42, 18.10, 18.28, 18.20] },
+        { symbol: 'SOLAR', name: 'Pacific Solar Grids', sector: 'Energy', price: 9.40, change: 0, history: [9.15, 9.22, 9.18, 9.32, 9.28, 9.40] }
+      ];
+
+      function buildStockSparkline(history, isUp) {
+        const pts = Array.isArray(history) && history.length >= 2 ? history : [1, 1];
+        const min = Math.min(...pts);
+        const max = Math.max(...pts);
+        const range = max - min || 1;
+        const w = 260;
+        const h = 54;
+        const pad = 5;
+        const coords = pts.map((val, i) => {
+          const x = (i / (pts.length - 1)) * w;
+          const y = h - pad - ((val - min) / range) * (h - pad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        });
+        const stroke = isUp ? '#047857' : '#d81b43';
+        const fill = isUp ? 'rgba(16, 185, 129, 0.16)' : 'rgba(216, 27, 67, 0.16)';
+        const area = `0,${h} ${coords.join(' ')} ${w},${h}`;
+        return `
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="54" preserveAspectRatio="none" style="display:block;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border);">
+            <polygon points="${area}" fill="${fill}" />
+            <polyline points="${coords.join(' ')}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      function getStocks() {
+        const saved = store.get(STOCKS_KEY, null);
+        if (Array.isArray(saved) && saved.length) {
+          return saved.map(s => ({
+            ...s,
+            history: Array.isArray(s.history) && s.history.length >= 2 ? s.history : [s.price, s.price]
+          }));
+        }
+        return DEFAULT_STOCKS.map(s => ({ ...s, history: [...s.history] }));
+      }
+
+      function renderStocks() {
+        const stocks = getStocks();
+        const port = store.get(PORT_KEY, {});
+        const acc = store.get(DB_KEY, null);
+        const cashEl = $('dsx-cash');
+        const valEl = $('dsx-port-val');
+        const countEl = $('dsx-holdings-count');
+        const gridEl = $('dsx-market-grid');
+        const portEl = $('dsx-portfolio');
+        if (!gridEl || !portEl) return;
+
+        if (cashEl) cashEl.textContent = acc ? `${Number(acc.balance).toFixed(2)} DFR` : 'No DB Account';
+
+        let totalVal = 0;
+        let totalShares = 0;
+        stocks.forEach(s => {
+          const qty = Number(port[s.symbol] || 0);
+          totalShares += qty;
+          totalVal += qty * Number(s.price);
+        });
+
+        if (valEl) valEl.textContent = `${totalVal.toFixed(2)} DFR`;
+        if (countEl) countEl.textContent = `${totalShares} ${totalShares === 1 ? 'share' : 'shares'}`;
+
+        gridEl.innerHTML = stocks.map(s => {
+          const qty = Number(port[s.symbol] || 0);
+          const up = s.change >= 0;
+          const chartSvg = buildStockSparkline(s.history, up);
+          return `
+            <div class="card" style="padding:20px;display:grid;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <span class="badge badge-navy">${s.symbol}</span>
+                  <h4 style="margin:8px 0 2px;font-size:16px;">${s.name}</h4>
+                  <div style="font-size:12px;color:var(--text-subtle);">${s.sector} · Owned: <strong>${qty}</strong></div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:var(--mono);font-size:20px;font-weight:900;">${Number(s.price).toFixed(2)} DFR</div>
+                  <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:${up ? '#047857' : '#d81b43'};">
+                    ${up ? '+' : ''}${Number(s.change).toFixed(2)}%
+                  </div>
+                </div>
+              </div>
+              <div>
+                ${chartSvg}
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-primary btn-sm dsx-buy" data-sym="${s.symbol}" style="flex:1;">Buy 1</button>
+                <button type="button" class="btn btn-secondary btn-sm dsx-sell" data-sym="${s.symbol}" style="flex:1;" ${qty <= 0 ? 'disabled' : ''}>Sell 1</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('.dsx-buy').forEach(btn => {
+          btn.addEventListener('click', () => tradeStock(btn.dataset.sym, 'buy'));
+        });
+        gridEl.querySelectorAll('.dsx-sell').forEach(btn => {
+          btn.addEventListener('click', () => tradeStock(btn.dataset.sym, 'sell'));
+        });
+
+        const ownedList = stocks.filter(s => Number(port[s.symbol] || 0) > 0);
+        portEl.innerHTML = ownedList.length
+          ? ownedList.map(s => {
+              const qty = Number(port[s.symbol] || 0);
+              return `
+                <div class="ledger-row">
+                  <div><strong>${s.symbol}</strong> — ${s.name} <span style="color:var(--text-subtle);">(${qty} ${qty === 1 ? 'share' : 'shares'})</span></div>
+                  <strong style="font-family:var(--mono);">${(qty * Number(s.price)).toFixed(2)} DFR</strong>
+                </div>
+              `;
+            }).join('')
+          : '<div style="font-size:13px;color:var(--text-subtle);">You do not own any fictional shares yet. Buy 1 share above using your DB Account balance.</div>';
+      }
+
+      function tradeStock(symbol, side) {
+        const acc = store.get(DB_KEY, null);
+        if (!acc) { showToast('Open a DB Account first to trade stocks'); return; }
+        if (acc.frozen) { showToast('Card is frozen — unfreeze your DB Account to trade'); return; }
+        const stocks = getStocks();
+        const stock = stocks.find(s => s.symbol === symbol);
+        if (!stock) return;
+        const port = store.get(PORT_KEY, {});
+        const qty = Number(port[symbol] || 0);
+        const price = Number(stock.price);
+        const t = getSimTime();
+
+        if (side === 'buy') {
+          if (acc.balance < price) { showToast('Insufficient DB Account balance'); return; }
+          acc.balance -= price;
+          port[symbol] = qty + 1;
+          acc.txs.unshift({ label: `DSX Buy 1 ${symbol}`, amt: -price, time: formatDFQTime(t.day, t.minute) });
+          showToast(`Bought 1 ${symbol} for ${price.toFixed(2)} DFR`);
+        } else {
+          if (qty <= 0) return;
+          acc.balance += price;
+          port[symbol] = qty - 1;
+          acc.txs.unshift({ label: `DSX Sell 1 ${symbol}`, amt: price, time: formatDFQTime(t.day, t.minute) });
+          showToast(`Sold 1 ${symbol} for ${price.toFixed(2)} DFR`);
+        }
+
+        store.set(DB_KEY, acc);
+        store.set(PORT_KEY, port);
+        renderDB();
+        renderStocks();
+      }
+
+      function tickStockMarket() {
+        const stocks = getStocks();
+        stocks.forEach(s => {
+          const pct = (Math.random() - 0.49) * 4.2;
+          s.change = Number(pct.toFixed(2));
+          s.price = Math.max(1.5, Number((s.price * (1 + pct / 100)).toFixed(2)));
+          s.history = Array.isArray(s.history) ? s.history : [s.price];
+          s.history.push(s.price);
+          if (s.history.length > 24) s.history.shift();
+        });
+        store.set(STOCKS_KEY, stocks);
+        renderStocks();
+      }
+
+      renderStocks();
+      setInterval(tickStockMarket, 5000);
 
       function renderDB() {
         const acc = store.get(DB_KEY, null);
@@ -1863,7 +2311,7 @@
         if ($('db-reveal-btn')) $('db-reveal-btn').textContent = revealCard ? 'Hide Card #' : 'Show Card #';
         if ($('db-card-holder')) $('db-card-holder').textContent = acc.holder;
         if ($('db-bal-dfr')) $('db-bal-dfr').textContent = Number(acc.balance).toFixed(2);
-        if ($('db-bal-inr')) $('db-bal-inr').textContent = '≈ ₹' + Math.round(acc.balance * RATE).toLocaleString('en-IN') + ' INR';
+        if ($('db-bal-gtu')) $('db-bal-gtu').textContent = '≈ ' + (acc.balance * RATE).toFixed(2) + ' GTU';
         const txs = acc.txs || [];
         if ($('db-tx-count')) $('db-tx-count').textContent = `${txs.length} ${txs.length === 1 ? 'entry' : 'entries'}`;
         if ($('db-ledger')) {
@@ -1891,7 +2339,7 @@
           holder, type, dpi, cardNumber,
           balance: 10,
           frozen: false,
-          txs: [{ label: 'Welcome Credit (DRB)', amt: 10, time: new Date().toLocaleString('en-IN') }]
+          txs: [{ label: 'Welcome Credit (DCB)', amt: 10, time: new Date().toLocaleString('en-US') }]
         });
         renderDB();
         showToast('DB Account Created');
@@ -1909,15 +2357,15 @@
       if ($('db-copy-btn')) $('db-copy-btn').addEventListener('click', () => {
         const acc = store.get(DB_KEY, null);
         if (!acc) return;
-        copyText(`DAFIQIAN BANK | Holder: ${acc.holder} | DPI: ${acc.dpi} | Card: ${acc.cardNumber} | Balance: ${acc.balance.toFixed(2)} DFR`, 'Account details copied');
+        copyText(`DAFIQIAN CENTRAL BANK | Holder: ${acc.holder} | DPI: ${acc.dpi} | Card: ${acc.cardNumber} | Balance: ${acc.balance.toFixed(2)} DFR`, 'Account details copied');
       });
       if ($('db-stmt-btn')) $('db-stmt-btn').addEventListener('click', () => {
         const acc = store.get(DB_KEY, null);
         if (!acc) return;
         const lines = [
-          'DAFIQIAN BANK (DB) — ACCOUNT STATEMENT',
+          'DAFIQIAN CENTRAL BANK (DCB) — ACCOUNT STATEMENT',
           `Holder: ${acc.holder} | Type: ${acc.type} | DPI: ${acc.dpi}`,
-          `Balance: ${acc.balance.toFixed(2)} DFR (≈ ₹${Math.round(acc.balance * RATE).toLocaleString('en-IN')} INR)`,
+          `Balance: ${acc.balance.toFixed(2)} DFR (≈ ${(acc.balance * RATE).toFixed(2)} GTU)`,
           '--------------------------------------------------',
           ...(acc.txs || []).map(t => `${t.time} | ${t.label} | ${t.amt >= 0 ? '+' : ''}${t.amt.toFixed(2)} DFR`)
         ];
@@ -1935,19 +2383,6 @@
         renderDB();
         showToast('DB Account closed');
       });
-      if ($('db-deposit-form')) $('db-deposit-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const acc = store.get(DB_KEY, null);
-        if (!acc) return;
-        const amt = parseFloat($('db-dep-amt').value);
-        if (isNaN(amt) || amt <= 0) return;
-        acc.balance += amt;
-        acc.txs.unshift({ label: 'Deposit to DB Account', amt, time: new Date().toLocaleString('en-IN') });
-        store.set(DB_KEY, acc);
-        e.target.reset();
-        renderDB();
-        showToast(`Deposited ${amt.toFixed(2)} DFR`);
-      });
       if ($('db-send-form')) $('db-send-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const acc = store.get(DB_KEY, null);
@@ -1957,7 +2392,7 @@
         const amt = parseFloat($('db-send-amt').value);
         if (isNaN(amt) || amt <= 0 || amt > acc.balance) { showToast('Insufficient balance'); return; }
         acc.balance -= amt;
-        acc.txs.unshift({ label: `DPay → ${to}`, amt: -amt, time: new Date().toLocaleString('en-IN') });
+        acc.txs.unshift({ label: `DPay → ${to}`, amt: -amt, time: new Date().toLocaleString('en-US') });
         store.set(DB_KEY, acc);
         e.target.reset();
         renderDB();
@@ -2028,7 +2463,7 @@
           blood: $('dl-blood').value,
           address: $('dl-address').value.trim(),
           classes,
-          expiry: exp.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+          expiry: exp.toDateString()
         };
         store.set(DL_KEY, dl);
         renderDL();
@@ -2151,7 +2586,7 @@
           dob: $('cit-dob').value,
           origin: $('cit-origin').value.trim() || 'Not specified',
           city: $('cit-city').value,
-          issued: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+          issued: new Date().toDateString(),
           status: 'Approved'
         };
         const db = store.get('dafiqstan_citizens', {});
