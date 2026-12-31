@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAFIQSTAN — Official National Identity, Banking, Transport &amp; Citizenship Portal</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME SYSTEM
+       ===================================================================== */
+    :root {
+      --navy: #071930;
+      --navy-2: #0F2B52;
+      --crimson: #C8102E;
+      --crimson-dark: #9B0B23;
+      --gold: #D4A017;
+      --gold-soft: #F3D26B;
+      --bg: #F5F7FA;
+      --bg-alt: #EDF1F6;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --text: #0B1220;
+      --text-muted: #4A5568;
+      --text-subtle: #64748B;
+      --border: rgba(7, 25, 48, 0.1);
+      --border-strong: rgba(7, 25, 48, 0.18);
+      --shadow-sm: 0 4px 14px rgba(7, 25, 48, 0.06);
+      --shadow-md: 0 12px 32px rgba(7, 25, 48, 0.1);
+      --shadow-lg: 0 24px 60px rgba(7, 25, 48, 0.16);
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --r-pill: 999px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #050C18;
+      --bg-alt: #0B1526;
+      --surface: #0F1D33;
+      --surface-glass: rgba(11, 21, 38, 0.88);
+      --text: #F1F5F9;
+      --text-muted: #B6C2D2;
+      --text-subtle: #8FA0B5;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* =====================================================================
+       2. LAYOUT, TYPOGRAPHY & REUSABLE COMPONENTS
+       ===================================================================== */
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 22px; }
+    section { padding: 84px 0; position: relative; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+    html[data-theme="dark"] .eyebrow { color: var(--gold-soft); }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 850;
+    }
+    .section-lead {
+      margin: 0;
+      max-width: 680px;
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .fact-card .label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+    .fact-card .val { font-size: 17px; font-weight: 800; color: var(--text); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-navy { background: rgba(7, 25, 48, 0.1); color: var(--navy); }
+    html[data-theme="dark"] .badge-navy { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+    .badge-crimson { background: rgba(200, 16, 46, 0.12); color: var(--crimson); }
+    html[data-theme="dark"] .badge-crimson { background: rgba(200, 16, 46, 0.28); color: #FFB3BE; }
+    .badge-gold { background: rgba(212, 160, 23, 0.16); color: #8A6500; }
+    html[data-theme="dark"] .badge-gold { background: rgba(243, 210, 107, 0.2); color: var(--gold-soft); }
+    .badge-soft { background: var(--bg-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-green { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    html[data-theme="dark"] .badge-green { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--r-pill);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+    .btn-primary { background: var(--navy); color: #FFFFFF; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--navy-2); }
+    html[data-theme="dark"] .btn-primary { background: #FFFFFF; color: var(--navy); }
+    .btn-crimson { background: var(--crimson); color: #FFFFFF; }
+    .btn-crimson:hover { background: var(--crimson-dark); }
+    .btn-secondary { background: var(--bg-alt); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--border); }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-alt);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(7, 25, 48, 0.12);
+    }
+    html[data-theme="dark"] .form-input:focus {
+      border-color: var(--gold-soft);
+      box-shadow: 0 0 0 3px rgba(243, 210, 107, 0.2);
+    }
+
+    /* =====================================================================
+       3. PROGRESS BAR, STICKY HEADER & MOBILE DRAWER
+       ===================================================================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--crimson), var(--gold));
+      z-index: 1200;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .brand-flag {
+      width: 36px; height: 24px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-muted);
+    }
+    .nav-links a { padding: 6px 2px; transition: color 0.18s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .menu-btn { display: none; }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 22px 24px;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mobile-grid a {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--bg-alt);
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    /* =====================================================================
+       4. HERO SECTION
+       ===================================================================== */
+    .hero {
+      padding: 72px 0 84px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(200, 16, 46, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(7, 25, 48, 0.1), transparent 45%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 12px 0 12px;
+      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+    .hero-motto {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 14px;
+    }
+    html[data-theme="dark"] .hero-motto { color: var(--gold-soft); }
+    .hero-flag-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 3 / 2;
+      background: var(--navy);
+    }
+    .hero-flag-frame svg { width: 100%; height: 100%; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    /* =====================================================================
+       5. READ-ONLY MEDIA SHOWCASES (MAP & BANKNOTE)
+       ===================================================================== */
+    .media-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .media-frame.map-ratio { aspect-ratio: 16 / 9; }
+    .media-frame.note-ratio { aspect-ratio: 2.05 / 1; }
+    .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 26px;
+      border: 2px dashed var(--border-strong);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(212, 160, 23, 0.08), transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(7, 25, 48, 0.08), transparent 48%),
+        var(--bg-alt);
+    }
+
+    /* =====================================================================
+       6. ANTHEM VISUALIZER & D-R CODE
+       ===================================================================== */
+    #anthem-canvas {
+      width: 100%;
+      height: 82px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #061428, #0E2B52);
+      display: block;
+    }
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       7. DB BANK DEBIT CARD, TABS & HOLOGRAPHIC ID / LICENSE CARDS
+       ===================================================================== */
+    .bank-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 24px;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #051326 0%, #0E2A4F 55%, #1E4474 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 48px rgba(5, 19, 38, 0.42);
+      overflow: hidden;
+    }
+    .bank-card.frozen { filter: grayscale(0.85) brightness(0.82); }
+    .bank-card::after {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 210, 107, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .holo-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 24px;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #061529 0%, #0E2B50 56%, #183E6D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 22px 50px -12px rgba(7, 25, 48, 0.45);
+      overflow: hidden;
+    }
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 215, 100, 0.16) 46%, rgba(255,255,255,0.22) 50%, transparent 74%);
+      transform: translateX(-100%);
+      transition: transform 0.8s var(--ease);
+      pointer-events: none;
+    }
+    .holo-card:hover::before { transform: translateX(100%); }
+
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #FFFFFF; }
+    html[data-theme="dark"] .tab-btn.active { background: #FFFFFF; color: var(--navy); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .dl-class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .dl-class-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-alt);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .dfq-plate {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #0B1220;
+      background: #FFFFFF;
+      color: #0B1220;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+    .dfq-plate-strip {
+      background: #071930;
+      color: #FFFFFF;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+    .dfq-plate-num {
+      padding: 8px 14px;
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* Accordion */
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
+    }
+    .acc-body {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); }
+    .acc-icon { transition: transform 0.2s; font-size: 20px; line-height: 1; }
+
+    /* Footer & Toast */
+    footer {
+      background: #050E1B;
+      color: #CBD5E1;
+      padding: 58px 0 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    footer h5 { color: #FFFFFF; margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+    footer a:hover { color: #FFFFFF; }
+
+    #toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 2000;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      section { padding: 60px 0; }
+      .grid-2, .grid-3, .grid-4, .hero-stats { grid-template-columns: 1fr; }
+      .dl-class-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print only active Citizen ID or Driver's License card */
+    @media print {
+      body * { visibility: hidden !important; }
+      body.print-id #printable-id-card,
+      body.print-id #printable-id-card * { visibility: visible !important; }
+      body.print-dl #printable-dl-card,
+      body.print-dl #printable-dl-card * { visibility: visible !important; }
+      body.print-id #printable-id-card,
+      body.print-dl #printable-dl-card {
+        position: fixed !important;
+        left: 50% !important; top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 440px !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden SVG Asset Library -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Official DAFIQSTAN National Flag -->
+      <symbol id="dafiqstan-flag" viewBox="0 0 900 600">
+        <!-- Upper-left deep navy field -->
+        <rect width="900" height="600" fill="#071930" />
+        <!-- Lower-right crimson red field -->
+        <polygon points="0,600 900,0 900,600" fill="#C8102E" />
+        <!-- Diagonal curling white ocean wave divider -->
+        <path d="M -10,590 C 60,520 110,545 145,495 C 180,445 225,465 265,415 C 305,365 350,390 390,335 C 430,280 480,305 520,250 C 560,195 615,215 655,165 C 695,115 750,135 790,85 C 830,35 875,45 910,-10 L 910,36 C 865,78 820,86 785,130 C 745,180 695,166 655,216 C 615,266 565,248 525,298 C 485,348 435,332 395,382 C 355,432 305,416 265,466 C 225,516 175,500 135,550 C 95,595 55,605 18,610 Z" fill="#FFFFFF" />
+        <!-- Golden-yellow 8-pointed compass/wheel star -->
+        <g transform="translate(185,190)">
+          <polygon points="0,-78 15,-22 55,-55 22,-15 78,0 22,15 55,55 15,22 0,78 -15,22 -55,55 -22,15 -78,0 -22,-15 -55,-55 -15,-22" fill="#F4C430" />
+          <circle r="31" fill="none" stroke="#071930" stroke-width="5" />
+          <circle r="24" fill="none" stroke="#F4C430" stroke-width="3" />
+          <circle r="7" fill="#071930" />
+        </g>
+        <!-- Ring of 8 smaller white 8-pointed stars -->
+        <g fill="#FFFFFF">
+          <g transform="translate(185,78)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(264,111)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(297,190)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(264,269)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(185,302)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(106,269)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(73,190)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+          <g transform="translate(106,111)"><polygon points="0,-16 4,-5 12,-12 5,-4 16,0 5,4 12,12 4,5 0,16 -4,5 -12,12 -5,4 -16,0 -5,-4 -12,-12 -4,-5"/></g>
+        </g>
+        <!-- White outrigger sailboat with red trim on wave crest -->
+        <g transform="translate(422,250) rotate(-32)">
+          <!-- Sail -->
+          <path d="M 0,-96 C 48,-62 56,-20 52,8 L 0,2 Z" fill="#FFFFFF" stroke="#C8102E" stroke-width="2.5" />
+          <line x1="0" y1="-96" x2="0" y2="28" stroke="#C8102E" stroke-width="3.5" />
+          <!-- Hull -->
+          <path d="M -52,20 Q 0,36 62,14 L 50,32 Q 0,46 -46,32 Z" fill="#FFFFFF" stroke="#C8102E" stroke-width="2.5" />
+          <!-- Outrigger beams & float -->
+          <line x1="-18" y1="30" x2="-12" y2="46" stroke="#FFFFFF" stroke-width="4" />
+          <line x1="22" y1="28" x2="26" y2="44" stroke="#FFFFFF" stroke-width="4" />
+          <path d="M -38,48 Q 10,54 52,44" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+        </g>
+        <!-- Two white seabirds flanking the sailboat -->
+        <path d="M 304,268 Q 326,250 344,268 Q 360,256 376,274 Q 354,268 342,280 Q 326,266 304,268 Z" fill="#FFFFFF" />
+        <path d="M 454,158 Q 474,140 492,156 Q 510,144 528,162 Q 504,156 490,170 Q 474,156 454,158 Z" fill="#FFFFFF" />
+        <!-- White horizontal geometric leaf motif along lower-right -->
+        <g transform="translate(532,492)" fill="#FFFFFF">
+          <path d="M 0,18 Q 22,-8 44,18 Q 22,44 0,18 Z" />
+          <path d="M 52,18 Q 74,-8 96,18 Q 74,44 52,18 Z" />
+          <path d="M 104,18 Q 126,-8 148,18 Q 126,44 104,18 Z" />
+          <path d="M 156,18 Q 178,-8 200,18 Q 178,44 156,18 Z" />
+          <path d="M 208,18 Q 230,-8 252,18 Q 230,44 208,18 Z" />
+          <path d="M 260,18 Q 282,-8 304,18 Q 282,44 260,18 Z" />
+          <path d="M 12,18 Q 22,8 32,18 Q 22,28 12,18 Z" fill="#C8102E" />
+          <path d="M 64,18 Q 74,8 84,18 Q 74,28 64,18 Z" fill="#C8102E" />
+          <path d="M 116,18 Q 126,8 136,18 Q 126,28 116,18 Z" fill="#C8102E" />
+          <path d="M 168,18 Q 178,8 188,18 Q 178,28 168,18 Z" fill="#C8102E" />
+          <path d="M 220,18 Q 230,8 240,18 Q 230,28 220,18 Z" fill="#C8102E" />
+          <path d="M 272,18 Q 282,8 292,18 Q 282,28 272,18 Z" fill="#C8102E" />
+        </g>
+      </symbol>
+
+      <!-- Official Dafiqian Rupee Monogram Symbol -->
+      <symbol id="dfr-symbol" viewBox="0 0 100 120">
+        <path d="M 46,10 L 50,110" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" />
+        <path d="M 28,28 L 56,28 C 82,28 84,56 54,56 L 20,56 C 24,80 34,90 49,95" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 64,95 L 67,108" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Ashoka Tribute Emblem -->
+      <symbol id="ashoka-emblem" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="5" />
+        <circle cx="60" cy="60" r="10" fill="currentColor" />
+        <g stroke="currentColor" stroke-width="3">
+          <line x1="60" y1="8" x2="60" y2="112" />
+          <line x1="8" y1="60" x2="112" y2="60" />
+          <line x1="23" y1="23" x2="97" y2="97" />
+          <line x1="97" y1="23" x2="23" y2="97" />
+          <line x1="60" y1="8" x2="60" y2="112" transform="rotate(22.5 60 60)" />
+          <line x1="8" y1="60" x2="112" y2="60" transform="rotate(22.5 60 60)" />
+          <line x1="23" y1="23" x2="97" y2="97" transform="rotate(22.5 60 60)" />
+          <line x1="97" y1="23" x2="23" y2="97" transform="rotate(22.5 60 60)" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="scroll-progress"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <span class="brand-flag"><svg width="36" height="24"><use href="#dafiqstan-flag"/></svg></span>
+        <span>DAFIQSTAN</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#identity">Identity</a>
+        <a href="#economy">Economy</a>
+        <a href="#finance">DRB &amp; DPI</a>
+        <a href="#db-account">DB Account</a>
+        <a href="#transport">Transport</a>
+        <a href="#citizenship">Citizenship</a>
+        <a href="#government">Government</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" title="Open Menu" aria-label="Open Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="mobile-grid">
+      <a href="#home">Home</a>
+      <a href="#about">About &amp; Map</a>
+      <a href="#identity">Identity &amp; Anthem</a>
+      <a href="#economy">Economy &amp; Note</a>
+      <a href="#finance">DRB &amp; DPI</a>
+      <a href="#db-account">DB Account</a>
+      <a href="#transport">Transport &amp; License</a>
+      <a href="#citizenship">Citizenship</a>
+      <a href="#government">Government</a>
+      <a href="#laws">Laws &amp; Charter</a>
+    </div>
+    <a href="#citizenship" class="btn btn-primary" style="width:100%;">Apply for Citizenship</a>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-crimson">Official Sovereign Portal · Pacific Ocean, near India</span>
+            <h1>DAFIQSTAN</h1>
+            <div class="hero-motto">“Satyamev Dafiqa Jayatev”</div>
+            <p class="section-lead" style="margin-bottom:26px;">
+              Built by resilience, united on the open ocean, and powered by a modern sovereign financial ecosystem. Welcome to the official national identity, banking, transport, and citizenship portal for all <strong>18 Million Dafiqians</strong>.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#citizenship" class="btn btn-primary">Apply for Citizenship</a>
+              <a href="#db-account" class="btn btn-crimson">Open DB Account</a>
+              <a href="#transport" class="btn btn-secondary">Driver's License &amp; RC</a>
+            </div>
+          </div>
+          <div>
+            <div class="hero-flag-frame">
+              <svg viewBox="0 0 900 600"><use href="#dafiqstan-flag"/></svg>
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--text-subtle);">
+              <span>Official National Flag of DAFIQSTAN</span>
+              <span>Capital: <strong>DAFIQABHYAM</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="fact-card"><div class="label">Capital City</div><div class="val">DAFIQABHYAM</div></div>
+          <div class="fact-card"><div class="label">Population</div><div class="val">18 Million Dafiqians</div></div>
+          <div class="fact-card"><div class="label">Total Area</div><div class="val">412,000 sq km</div></div>
+          <div class="fact-card"><div class="label">Exchange Rate</div><div class="val">1 ≈ ₹2,230 INR</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & GEOGRAPHY (WITH READ-ONLY MAP) -->
+    <section id="about" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">About &amp; Founding History</div>
+        <h2 class="section-title">The Founders’ Voyage.</h2>
+        <p class="section-lead">
+          Long ago, many Dafiqians were bullied and mistreated. Instead of giving up, the founding members gathered together, sat side-by-side on an open boat in the vast Pacific Ocean under the blazing sun, and sailed through every hardship to claim a safe, dignified homeland for all future generations: <strong>DAFIQSTAN</strong>.
+        </p>
+
+        <div class="grid-3" style="margin-top:28px;">
+          <div class="fact-card"><div class="label">Capital City</div><div class="val">DAFIQABHYAM</div></div>
+          <div class="fact-card"><div class="label">Official Language</div><div class="val">DAFIQIAN Language</div></div>
+          <div class="fact-card"><div class="label">National Anthem</div><div class="val">DAFIQABHAYM</div></div>
+          <div class="fact-card"><div class="label">Total Area</div><div class="val">412,000 sq km</div></div>
+          <div class="fact-card"><div class="label">Location</div><div class="val">Pacific Ocean, near India</div></div>
+          <div class="fact-card"><div class="label">Population</div><div class="val">18 Million Dafiqians</div></div>
+        </div>
+
+        <!-- Strictly Read-Only Official National Map -->
+        <div id="map" class="card" style="margin-top:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <span class="badge badge-navy">Official Territory</span>
+              <h3 style="margin:8px 0 4px;font-size:24px;">Official National Map</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Pacific Ocean, near India · 412,000 sq km · Capital: DAFIQABHYAM</p>
+            </div>
+            <span class="badge badge-soft">Read-Only Official Asset</span>
+          </div>
+          <div class="media-frame map-ratio">
+            <img id="officialMapImg" src="map.jpg" alt="Official Map of DAFIQSTAN" onerror="this.style.display='none'; var fb=document.getElementById('mapFallback'); if(fb){fb.style.display='flex';}" />
+            <div id="mapFallback" class="media-fallback" style="display:none;">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--navy);opacity:0.7;">
+                <path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/>
+                <path d="M9 4v14M15 6v14"/>
+              </svg>
+              <div style="font-size:17px;font-weight:800;">Official Map Placeholder — Place <code style="font-family:var(--mono);">map.jpg</code> here</div>
+              <div style="font-size:13px;color:var(--text-muted);max-width:520px;">
+                Location: <strong>Pacific Ocean, near India</strong> · Total Area: <strong>412,000 sq km</strong> · Capital: <strong>DAFIQABHYAM</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NATIONAL IDENTITY, FLAG MEANING & ANTHEM -->
+    <section id="identity">
+      <div class="container">
+        <div class="eyebrow">National Identity</div>
+        <h2 class="section-title">Symbols forged on the ocean.</h2>
+        <p class="section-lead">Every line and color on the DAFIQSTAN flag remembers the founders who endured the open sea under the sun so that Dafiqians would never be bullied again.</p>
+
+        <div class="grid-4" style="margin-top:32px;">
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-navy">Deep Navy Field</span>
+            <h3 style="margin:12px 0 6px;font-size:17px;">The Vast Pacific</h3>
+            <p style="margin:0;font-size:13.2px;color:var(--text-muted);">Represents the deep ocean our founders crossed together in search of peace, strength, and freedom.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-gold">Golden Star &amp; 8 Stars</span>
+            <h3 style="margin:12px 0 6px;font-size:17px;">Sun &amp; Guidance</h3>
+            <p style="margin:0;font-size:13.2px;color:var(--text-muted);">The golden 8-pointed compass star honors the blazing sun above the founders, ringed by 8 white guiding stars.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-soft">Outrigger &amp; Birds</span>
+            <h3 style="margin:12px 0 6px;font-size:17px;">The Founders’ Boat</h3>
+            <p style="margin:0;font-size:13.2px;color:var(--text-muted);">The white outrigger sailboat riding the curling wave crest represents the vessel that carried us home, flanked by two birds of hope.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-crimson">Crimson &amp; Leaves</span>
+            <h3 style="margin:12px 0 6px;font-size:17px;">Courage &amp; Growth</h3>
+            <p style="margin:0;font-size:13.2px;color:var(--text-muted);">Crimson honors the resilience to stand tall against bullying, while the white leaf motif celebrates life taking root in DAFIQSTAN.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-navy">Currency Symbol</span>
+              <h3 style="margin:10px 0 6px;">Dafiqian Rupee Monogram</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Our sovereign currency mark used across DRB banknotes, DPI, DPay, and digital accounts.</p>
+            </div>
+            <div style="width:92px;height:106px;color:var(--navy);padding:12px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--border);">
+              <svg viewBox="0 0 100 120" width="68" height="82"><use href="#dfr-symbol"/></svg>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-gold">India Tribute</span>
+              <h3 style="margin:10px 0 6px;">The Ashoka Emblem</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Featured proudly on Dafiqian currency to honor the deep, respectful friendship between DAFIQSTAN and India.</p>
+            </div>
+            <div style="width:92px;height:92px;color:#0F2B52;padding:12px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--border);">
+              <svg viewBox="0 0 120 120" width="68" height="68"><use href="#ashoka-emblem"/></svg>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-crimson">National Anthem</span>
+              <h3 style="margin:10px 0 4px;">DAFIQABHAYM</h3>
+              <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted);">Synthesized ceremonial chord progression using the Web Audio API.</p>
+              <canvas id="anthem-canvas" width="480" height="82"></canvas>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="anthem-play-btn" type="button" class="btn btn-primary btn-sm">Play Anthem</button>
+              <button id="anthem-stop-btn" type="button" class="btn btn-secondary btn-sm">Stop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ECONOMY & READ-ONLY 50 BANKNOTE -->
+    <section id="economy" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">Economy &amp; Currency</div>
+        <h2 class="section-title">Strong currency. Clear value.</h2>
+        <p class="section-lead">The official currency is the <strong>Dafiqian Rupee</strong>, anchored at <strong>1 Dafiqian Rupee ≈ ₹2,230 Indian Rupees (INR)</strong> and backed by the Dafiqian Reserve Bank (DRB).</p>
+
+        <div class="grid-2" style="margin-top:32px;align-items:start;">
+          <!-- Bidirectional Currency Converter -->
+          <div class="card">
+            <h3 style="margin:0 0 6px;font-size:21px;">Live Currency Converter</h3>
+            <p style="margin:0 0 18px;font-size:13px;color:var(--text-muted);">Official rate: <strong>1 Dafiqian Rupee = ₹2,230 INR</strong></p>
+            <div style="display:grid;gap:14px;">
+              <div>
+                <label class="field-label" for="conv-dfr">Dafiqian Rupees (DFR)</label>
+                <input id="conv-dfr" class="form-input" type="number" min="0" step="any" value="50" style="font-family:var(--mono);font-size:18px;font-weight:700;" />
+              </div>
+              <div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-subtle);">⇅ Instant Conversion</div>
+              <div>
+                <label class="field-label" for="conv-inr">Indian Rupees (INR ₹)</label>
+                <input id="conv-inr" class="form-input" type="number" min="0" step="any" value="111500" style="font-family:var(--mono);font-size:18px;font-weight:700;" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm conv-preset" data-dfr="1">1 DFR</button>
+                <button type="button" class="btn btn-secondary btn-sm conv-preset" data-dfr="10">10 DFR</button>
+                <button type="button" class="btn btn-secondary btn-sm conv-preset" data-dfr="50">50 DFR</button>
+                <button type="button" class="btn btn-secondary btn-sm conv-preset" data-dfr="100">100 DFR</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strictly Read-Only Official 50 Dafiqian Rupee Banknote -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:20px;">Official 50 Dafiqian Rupee Note</h3>
+              <span class="badge badge-soft">Read-Only Official Asset</span>
+            </div>
+            <div class="media-frame note-ratio">
+              <img id="officialNoteImg" src="note.jpg" alt="Official 50 Dafiqian Rupee Banknote" onerror="this.style.display='none'; var fb=document.getElementById('noteFallback'); if(fb){fb.style.display='flex';}" />
+              <div id="noteFallback" class="media-fallback" style="display:none;">
+                <div style="display:flex;align-items:center;gap:10px;color:var(--navy);">
+                  <svg viewBox="0 0 100 120" width="28" height="34"><use href="#dfr-symbol"/></svg>
+                  <strong style="font-size:22px;">50 Dafiqian Rupees</strong>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);">
+                  ≈ <strong>₹111,500 INR</strong> · Serial: <code style="font-family:var(--mono);">8DFQ 327098</code><br/>
+                  <strong>Dafiqian Reserve Bank</strong> · Governor Signature · <strong>Ashoka Emblem</strong>
+                </div>
+                <div style="font-size:11px;color:var(--text-subtle);">Place official note image at <code style="font-family:var(--mono);">note.jpg</code></div>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--text-muted);">
+              <span>Serial: <code style="font-family:var(--mono);font-weight:700;">8DFQ 327098</code></span>
+              <span>Value: <strong>₹111,500 INR</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DRB & DIGITAL FINANCE + D-R CODE GENERATOR -->
+    <section id="finance">
+      <div class="container">
+        <div class="eyebrow">Central Bank &amp; Digital Finance</div>
+        <h2 class="section-title">Built like a modern fintech.</h2>
+        <p class="section-lead">DAFIQSTAN operates a unified sovereign financial stack connecting central banking, instant payments, QR settlement, and digital assets.</p>
+
+        <div class="grid-4" style="margin-top:32px;">
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-navy">DRB</span>
+            <h3 style="margin:10px 0 6px;font-size:17px;">Dafiqian Reserve Bank</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">The central monetary authority governing currency issuance, reserves, and banking stability.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-crimson">DPI</span>
+            <h3 style="margin:10px 0 6px;font-size:17px;">Dafiqian Payments Interface</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">Instant 24/7 interbank rail for seamless peer-to-peer and merchant settlement.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-gold">DPay</span>
+            <h3 style="margin:10px 0 6px;font-size:17px;">Dafiqian Pay</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">Consumer wallet app for one-tap payments, bill settlement, and DB Account linking.</p>
+          </div>
+          <div class="card" style="padding:20px;">
+            <span class="badge badge-soft">D-YPTO</span>
+            <h3 style="margin:10px 0 6px;font-size:17px;">Dafiqian-Yptocurrency</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">Sovereign digital asset framework designed for secure, transparent future finance.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:26px;">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <span class="badge badge-navy">D-R Code</span>
+              <h3 style="margin:10px 0 6px;font-size:22px;">Dafiqian Response Code Generator</h3>
+              <p style="margin:0 0 16px;font-size:13.5px;color:var(--text-muted);">Generate a deterministic, downloadable SVG payment code for any DPI handle or merchant note.</p>
+              <div style="display:grid;gap:12px;">
+                <div>
+                  <label class="field-label" for="dr-handle">DPI Handle / Merchant ID</label>
+                  <input id="dr-handle" class="form-input" type="text" value="dpay@dafiqstan" />
+                </div>
+                <div>
+                  <label class="field-label" for="dr-amount">Amount (Dafiqian Rupees, optional)</label>
+                  <input id="dr-amount" class="form-input" type="number" min="0" step="any" value="25" />
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button id="dr-gen-btn" type="button" class="btn btn-primary btn-sm">Generate D-R Code</button>
+                  <button id="dr-dl-btn" type="button" class="btn btn-secondary btn-sm">Download SVG</button>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <div class="qr-box">
+                <svg id="dr-qr-svg" viewBox="0 0 170 170" width="180" height="180"></svg>
+              </div>
+              <div id="dr-qr-caption" style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--text-subtle);">dpay@dafiqstan · 25 DFR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DB ACCOUNT (DAFIQIAN BANK ACCOUNT) -->
+    <section id="db-account" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">Personal Banking</div>
+        <h2 class="section-title">Your DB Account.</h2>
+        <p class="section-lead">Open your Dafiqian Bank account directly in the browser, manage your virtual debit card, deposit funds, send via DPay/DPI, and download your statement.</p>
+
+        <!-- Empty State: Create DB Account -->
+        <div id="db-create-view" class="card" style="margin-top:28px;max-width:620px;">
+          <h3 style="margin:0 0 6px;font-size:22px;">Open a Dafiqian Bank Account</h3>
+          <p style="margin:0 0 18px;font-size:13.5px;color:var(--text-muted);">Saved locally in your browser via <code style="font-family:var(--mono);">localStorage</code>. Starts with a welcome balance of <strong>10 Dafiqian Rupees (₹22,300 INR)</strong>.</p>
+          <form id="db-create-form" style="display:grid;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                <label class="field-label" for="db-holder" style="margin:0;">Account Holder Name *</label>
+                <button id="db-autofill-btn" type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:11px;">Auto-fill from Citizen ID</button>
+              </div>
+              <input id="db-holder" class="form-input" type="text" placeholder="e.g., Aarav Sharma" required />
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div>
+                <label class="field-label" for="db-type">Account Type</label>
+                <select id="db-type" class="form-input">
+                  <option value="Sovereign Savings">Sovereign Savings</option>
+                  <option value="Citizen Checking">Citizen Checking</option>
+                  <option value="Youth / Student">Youth / Student</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="db-dpi">Preferred DPI Handle *</label>
+                <input id="db-dpi" class="form-input" type="text" placeholder="name@dpi" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-crimson" style="width:100%;">Create DB Account</button>
+          </form>
+        </div>
+
+        <!-- Active State: DB Dashboard -->
+        <div id="db-dashboard-view" style="display:none;margin-top:28px;">
+          <div class="grid-2" style="align-items:start;">
+            <div style="display:grid;gap:18px;">
+              <!-- Virtual Debit Card -->
+              <div id="db-virtual-card" class="bank-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="brand-flag" style="width:32px;height:21px;"><svg width="32" height="21"><use href="#dafiqstan-flag"/></svg></span>
+                    <strong style="letter-spacing:0.08em;font-size:13px;">DAFIQIAN BANK</strong>
+                  </div>
+                  <span id="db-status-badge" class="badge badge-green">Active</span>
+                </div>
+                <div id="db-card-number" style="margin:26px 0 18px;font-family:var(--mono);font-size:20px;font-weight:800;letter-spacing:0.14em;position:relative;z-index:1;">•••• •••• •••• ••••</div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;gap:12px;">
+                  <div>
+                    <div style="font-size:9.5px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.62);">Cardholder</div>
+                    <div id="db-card-holder" style="font-size:15px;font-weight:750;">—</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:9.5px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.62);">Valid Thru</div>
+                    <div id="db-card-exp" style="font-family:var(--mono);font-size:14px;font-weight:700;">12/31</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dual Balance & Controls -->
+              <div class="card">
+                <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-subtle);">Available Balance</div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin:4px 0;">
+                  <span id="db-bal-dfr" style="font-size:32px;font-weight:900;font-family:var(--mono);">10.00</span>
+                  <span style="font-weight:800;color:var(--text-muted);">DFR</span>
+                </div>
+                <div id="db-bal-inr" style="font-size:14px;font-weight:650;color:var(--crimson);margin-bottom:16px;">≈ ₹22,300 INR</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="db-reveal-btn" type="button" class="btn btn-secondary btn-sm">Show Card #</button>
+                  <button id="db-freeze-btn" type="button" class="btn btn-secondary btn-sm">Freeze Card</button>
+                  <button id="db-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy Details</button>
+                  <button id="db-stmt-btn" type="button" class="btn btn-secondary btn-sm">Download .txt</button>
+                  <button id="db-close-btn" type="button" class="btn btn-crimson btn-sm">Close Account</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:18px;">
+              <!-- Quick Actions -->
+              <div class="card">
+                <h3 style="margin:0 0 14px;font-size:19px;">Deposit or Send via DPay / DPI</h3>
+                <div style="display:grid;gap:14px;">
+                  <form id="db-deposit-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <input id="db-dep-amt" class="form-input" type="number" min="0.01" step="any" placeholder="Amount (DFR)" style="flex:1;min-width:140px;" required />
+                    <button type="submit" class="btn btn-primary btn-sm">Deposit</button>
+                  </form>
+                  <form id="db-send-form" style="display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+                    <input id="db-send-to" class="form-input" type="text" placeholder="Recipient DPI handle (e.g., store@dpi)" required />
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <input id="db-send-amt" class="form-input" type="number" min="0.01" step="any" placeholder="Amount (DFR)" style="flex:1;min-width:140px;" required />
+                      <button type="submit" class="btn btn-crimson btn-sm">Send via DPay</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Transaction Ledger -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <h4 style="margin:0;font-size:17px;">Transaction Ledger</h4>
+                  <span id="db-tx-count" class="badge badge-soft">0 entries</span>
+                </div>
+                <div id="db-ledger" style="display:grid;gap:8px;max-height:260px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TRANSPORT, VEHICLES & DRIVER'S LICENSE PORTAL -->
+    <section id="transport">
+      <div class="container">
+        <div class="eyebrow">Transport &amp; Mobility</div>
+        <h2 class="section-title">Roads, ports &amp; licensing.</h2>
+        <p class="section-lead">Issue a holographic <strong>Digital Driver's License</strong>, register vehicles for an official <strong>DFQ License Plate</strong>, or verify any locally saved record.</p>
+
+        <div style="margin-top:28px;">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="dl-tab">Driver's License</button>
+            <button type="button" class="tab-btn" data-tab="rc-tab">Vehicle Registration (RC)</button>
+            <button type="button" class="tab-btn" data-tab="verify-tab">Verify Plate / License</button>
+          </div>
+
+          <!-- Tab A: Driver's License -->
+          <div id="dl-tab" class="tab-panel active">
+            <div class="grid-2" style="align-items:start;">
+              <div class="card">
+                <h3 style="margin:0 0 14px;font-size:20px;">Apply for Driver's License</h3>
+                <form id="dl-form" style="display:grid;gap:12px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                      <label class="field-label" for="dl-name" style="margin:0;">Full Legal Name *</label>
+                      <button id="dl-autofill-btn" type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:11px;">Auto-fill from Citizen ID</button>
+                    </div>
+                    <input id="dl-name" class="form-input" type="text" placeholder="e.g., Aarav Sharma" required />
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div>
+                      <label class="field-label" for="dl-dob">Date of Birth *</label>
+                      <input id="dl-dob" class="form-input" type="date" required />
+                    </div>
+                    <div>
+                      <label class="field-label" for="dl-blood">Blood Group</label>
+                      <select id="dl-blood" class="form-input">
+                        <option>O+</option><option>A+</option><option>B+</option><option>AB+</option>
+                        <option>O-</option><option>A-</option><option>B-</option><option>AB-</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="dl-address">Address / District *</label>
+                    <input id="dl-address" class="form-input" type="text" placeholder="Sector 4, DAFIQABHYAM" required />
+                  </div>
+                  <div>
+                    <span class="field-label">License Classes *</span>
+                    <div class="dl-class-grid">
+                      <label class="dl-class-chip"><input type="checkbox" name="dl-class" value="MCWG" /> MCWG · Two-Wheeler</label>
+                      <label class="dl-class-chip"><input type="checkbox" name="dl-class" value="LMV" checked /> LMV · Car / SUV</label>
+                      <label class="dl-class-chip"><input type="checkbox" name="dl-class" value="HMV" /> HMV · Commercial</label>
+                      <label class="dl-class-chip"><input type="checkbox" name="dl-class" value="MAR" /> MAR · Boat / Maritime</label>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Issue Digital Driver's License</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap;">
+                  <h4 style="margin:0;font-size:17px;">Digital Driver's License Card</h4>
+                  <div id="dl-actions" style="display:none;gap:6px;flex-wrap:wrap;">
+                    <button id="dl-print-btn" type="button" class="btn btn-secondary btn-sm">Print</button>
+                    <button id="dl-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy</button>
+                    <button id="dl-delete-btn" type="button" class="btn btn-crimson btn-sm">Delete</button>
+                  </div>
+                </div>
+                <div id="dl-placeholder" style="border:2px dashed var(--border-strong);border-radius:16px;padding:34px 18px;text-align:center;font-size:13.5px;color:var(--text-subtle);">
+                  Submit the form to generate your holographic DAFIQSTAN Driver's License.
+                </div>
+                <div id="printable-dl-card" class="holo-card" style="display:none;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span class="brand-flag" style="width:36px;height:24px;"><svg width="36" height="24"><use href="#dafiqstan-flag"/></svg></span>
+                      <div>
+                        <div style="font-size:9.5px;font-weight:800;letter-spacing:0.16em;color:var(--gold-soft);text-transform:uppercase;">DAFIQSTAN · Driving License</div>
+                        <div id="dl-card-num" style="font-family:var(--mono);font-size:13.5px;font-weight:800;">DFQ-DL-2026-000000</div>
+                      </div>
+                    </div>
+                    <span id="dl-card-blood" class="badge badge-crimson">O+</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:16px;align-items:center;position:relative;z-index:1;">
+                    <div style="display:grid;gap:6px;">
+                      <div style="font-size:19px;font-weight:850;" id="dl-card-name">—</div>
+                      <div style="font-size:11.5px;color:rgba(255,255,255,0.82);">DOB: <strong id="dl-card-dob">—</strong> · Expires: <strong id="dl-card-expiry">—</strong></div>
+                      <div id="dl-card-classes" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
+                    </div>
+                    <div style="width:70px;height:70px;background:#FFFFFF;border-radius:10px;padding:4px;display:flex;align-items:center;justify-content:center;">
+                      <svg id="dl-qr-svg" viewBox="0 0 110 110" width="62" height="62"></svg>
+                    </div>
+                  </div>
+                  <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.75);position:relative;z-index:1;">
+                    <span id="dl-card-addr">DAFIQABHYAM</span>
+                    <span>Satyamev Dafiqa Jayatev</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab B: Vehicle Registration (RC) -->
+          <div id="rc-tab" class="tab-panel">
+            <div class="grid-2" style="align-items:start;">
+              <div class="card">
+                <h3 style="margin:0 0 14px;font-size:20px;">Register Vehicle (RC)</h3>
+                <form id="rc-form" style="display:grid;gap:12px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                      <label class="field-label" for="rc-owner" style="margin:0;">Owner Name *</label>
+                      <button id="rc-autofill-btn" type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;font-size:11px;">Auto-fill from Citizen ID</button>
+                    </div>
+                    <input id="rc-owner" class="form-input" type="text" placeholder="e.g., Aarav Sharma" required />
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div>
+                      <label class="field-label" for="rc-type">Vehicle Type</label>
+                      <select id="rc-type" class="form-input">
+                        <option>Car / SUV</option><option>Two-Wheeler</option><option>Electric Vehicle</option><option>Boat / Vessel</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="rc-fuel">Fuel Type</label>
+                      <select id="rc-fuel" class="form-input">
+                        <option>Electric (EV)</option><option>Petrol</option><option>Hybrid</option><option>Solar / Marine</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="rc-model">Make &amp; Model *</label>
+                    <input id="rc-model" class="form-input" type="text" placeholder="e.g., Pacific Outrigger EV" required />
+                  </div>
+                  <button type="submit" class="btn btn-crimson" style="width:100%;">Register &amp; Generate DFQ Plate</button>
+                </form>
+              </div>
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <h4 style="margin:0;font-size:17px;">Registered Garage</h4>
+                  <span id="rc-count" class="badge badge-soft">0 vehicles</span>
+                </div>
+                <div id="rc-garage" style="display:grid;gap:12px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab C: Verify -->
+          <div id="verify-tab" class="tab-panel">
+            <div class="card" style="max-width:680px;">
+              <h3 style="margin:0 0 8px;font-size:20px;">Verify Plate or Driver's License</h3>
+              <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);">Search any saved <code style="font-family:var(--mono);">DFQ-DL-2026-...</code> license or <code style="font-family:var(--mono);">DFQ 01 ...</code> plate.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="verify-input" class="form-input" type="text" placeholder="Enter plate or license number" style="flex:1;min-width:200px;font-family:var(--mono);" />
+                <button id="verify-btn" type="button" class="btn btn-primary">Verify</button>
+              </div>
+              <div id="verify-result" style="display:none;margin-top:14px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CITIZENSHIP PORTAL -->
+    <section id="citizenship" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">Citizenship Portal</div>
+        <h2 class="section-title">Become a Dafiqian.</h2>
+        <p class="section-lead">Submit your application for instant holographic Digital Citizen ID generation and track your status locally.</p>
+
+        <div class="grid-2" style="margin-top:28px;align-items:start;">
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">Citizenship Application</h3>
+            <form id="citizen-form" style="display:grid;gap:12px;">
+              <div>
+                <label class="field-label" for="cit-name">Full Legal Name *</label>
+                <input id="cit-name" class="form-input" type="text" placeholder="e.g., Aarav Sharma" required />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div>
+                  <label class="field-label" for="cit-dob">Date of Birth *</label>
+                  <input id="cit-dob" class="form-input" type="date" required />
+                </div>
+                <div>
+                  <label class="field-label" for="cit-origin">Country of Origin</label>
+                  <input id="cit-origin" class="form-input" type="text" placeholder="e.g., India" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="cit-city">Preferred District</label>
+                <select id="cit-city" class="form-input">
+                  <option>DAFIQABHYAM (Capital)</option>
+                  <option>Harbor District</option>
+                  <option>Suncrest Bay</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Submit &amp; Generate Citizen ID</button>
+            </form>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+              <label class="field-label" for="cit-track-input">Track Application Status</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="cit-track-input" class="form-input" type="text" placeholder="DFQ-2026-..." style="flex:1;min-width:170px;font-family:var(--mono);" />
+                <button id="cit-track-btn" type="button" class="btn btn-secondary btn-sm">Track</button>
+              </div>
+              <div id="cit-track-result" style="display:none;margin-top:10px;font-size:13px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap;">
+              <h4 style="margin:0;font-size:17px;">Digital Citizen ID Card</h4>
+              <div id="cit-actions" style="display:none;gap:6px;">
+                <button id="cit-print-btn" type="button" class="btn btn-secondary btn-sm">Print ID</button>
+                <button id="cit-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy ID</button>
+              </div>
+            </div>
+            <div id="cit-placeholder" style="border:2px dashed var(--border-strong);border-radius:16px;padding:34px 18px;text-align:center;font-size:13.5px;color:var(--text-subtle);">
+              Complete the application form to generate your holographic DAFIQSTAN Digital Citizen ID.
+            </div>
+            <div id="printable-id-card" class="holo-card" style="display:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="brand-flag" style="width:36px;height:24px;"><svg width="36" height="24"><use href="#dafiqstan-flag"/></svg></span>
+                  <div>
+                    <div style="font-size:9.5px;font-weight:800;letter-spacing:0.16em;color:var(--gold-soft);text-transform:uppercase;">DAFIQSTAN · Citizen ID</div>
+                    <div id="cit-card-id" style="font-family:var(--mono);font-size:13.5px;font-weight:800;">DFQ-2026-000000</div>
+                  </div>
+                </div>
+                <span class="badge badge-green">Approved</span>
+              </div>
+              <div style="margin-top:18px;display:grid;gap:6px;position:relative;z-index:1;">
+                <div id="cit-card-name" style="font-size:21px;font-weight:850;">—</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.82);">District: <strong id="cit-card-city">DAFIQABHYAM</strong> · DOB: <strong id="cit-card-dob">—</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.82);">Official Language: <strong>DAFIQIAN Language</strong></div>
+              </div>
+              <div style="margin-top:16px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.78);position:relative;z-index:1;">
+                <span>Satyamev Dafiqa Jayatev</span>
+                <span id="cit-card-issued">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. GOVERNMENT, FOREIGN AFFAIRS & LAWS -->
+    <section id="government">
+      <div class="container">
+        <div class="eyebrow">Government &amp; Foreign Affairs</div>
+        <h2 class="section-title">Democratic governance &amp; friendship with India.</h2>
+        <div class="grid-3" style="margin-top:26px;">
+          <div class="card">
+            <span class="badge badge-navy">Head of Government</span>
+            <h3 style="margin:10px 0 6px;">Dafiq Gupta</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">President / Prime Minister of DAFIQSTAN, leading national administration and sovereign digital modernization.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-crimson">Political System</span>
+            <h3 style="margin:10px 0 6px;">Modeled After India</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">A parliamentary democratic framework inspired by India’s constitutional values, rule of law, and citizen rights.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-gold">Foreign Affairs</span>
+            <h3 style="margin:10px 0 6px;">India–DAFIQSTAN Bond</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Very strong diplomatic and cultural relations with India, honored by the Ashoka emblem on Dafiqian currency.</p>
+          </div>
+        </div>
+
+        <div id="laws" style="margin-top:46px;">
+          <h3 style="margin:0 0 16px;font-size:24px;">Constitutional Charter &amp; Core Laws</h3>
+          <div class="acc-item open">
+            <button type="button" class="acc-trigger">Article I — Zero Bullying &amp; Citizen Dignity <span class="acc-icon">+</span></button>
+            <div class="acc-body">Every Dafiqian has the unconditional right to live free from bullying, intimidation, or discrimination. DAFIQSTAN was founded on solidarity and mutual respect.</div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-trigger">Article II — Monetary Sovereignty &amp; DRB <span class="acc-icon">+</span></button>
+            <div class="acc-body">The Dafiqian Reserve Bank (DRB) holds exclusive authority to issue the Dafiqian Rupee and regulate DPI, DPay, D-R Code, and D-YPTO infrastructure.</div>
+          </div>
+          <div class="acc-item">
+            <button type="button" class="acc-trigger">Article III — Language &amp; Cultural Identity <span class="acc-icon">+</span></button>
+            <div class="acc-body">The official language is the DAFIQIAN Language, the capital is DAFIQABHYAM, the national anthem is DAFIQABHAYM, and the national motto is “Satyamev Dafiqa Jayatev”.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-4">
+        <div>
+          <div class="brand" style="color:#fff;margin-bottom:10px;">
+            <span class="brand-flag"><svg width="36" height="24"><use href="#dafiqstan-flag"/></svg></span>
+            <span>DAFIQSTAN</span>
+          </div>
+          <p style="font-size:13px;margin:0;color:#94A3B8;">“Satyamev Dafiqa Jayatev”<br/>Capital: DAFIQABHYAM · Pacific Ocean, near India</p>
+        </div>
+        <div>
+          <h5>Nation</h5>
+          <ul>
+            <li><a href="#about">About &amp; Voyage</a></li>
+            <li><a href="#map">Official Map</a></li>
+            <li><a href="#identity">Flag &amp; Anthem</a></li>
+            <li><a href="#government">Government</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Finance</h5>
+          <ul>
+            <li><a href="#economy">Dafiqian Rupee</a></li>
+            <li><a href="#finance">DRB &amp; DPI</a></li>
+            <li><a href="#db-account">DB Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#transport">Driver's License</a></li>
+            <li><a href="#transport">Vehicle Registration</a></li>
+            <li><a href="#citizenship">Citizenship Portal</a></li>
+            <li><a href="#laws">Laws &amp; Charter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#64748B;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span>© 2026 Sovereign Portal of DAFIQSTAN</span>
+        <span>1 Dafiqian Rupee ≈ ₹2,230 INR · 18 Million Dafiqians</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RATE = 2230;
+      const $ = (id) => document.getElementById(id);
+
+      const store = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) { /* storage unavailable */ }
+        },
+        remove(key) {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) { /* storage unavailable */ }
+        }
+      };
+
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function copyText(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || 'Copied to clipboard');
+        } catch (e) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function hashStr(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h;
+      }
+
+      /* 1. Theme Toggle */
+      const savedTheme = store.get('dafiqstan_theme', 'light');
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const themeBtn = $('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          store.set('dafiqstan_theme', next);
+        });
+      }
+
+      /* 2. Mobile Drawer & Scroll Progress */
+      const menuBtn = $('menu-toggle');
+      const drawer = $('mobile-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
+        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+      }
+      const progressBar = $('scroll-progress');
+      window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+      });
+
+      /* 3. Currency Converter */
+      const dfrInput = $('conv-dfr');
+      const inrInput = $('conv-inr');
+      if (dfrInput && inrInput) {
+        dfrInput.addEventListener('input', () => {
+          const v = parseFloat(dfrInput.value);
+          inrInput.value = isNaN(v) ? '' : Math.round(v * RATE);
+        });
+        inrInput.addEventListener('input', () => {
+          const v = parseFloat(inrInput.value);
+          dfrInput.value = isNaN(v) ? '' : (v / RATE).toFixed(4).replace(/\.?0+$/, '');
+        });
+        document.querySelectorAll('.conv-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = parseFloat(btn.dataset.dfr);
+            dfrInput.value = d;
+            inrInput.value = Math.round(d * RATE);
+          });
+        });
+      }
+
+      /* 4. DAFIQABHAYM National Anthem Synthesizer + Canvas Visualizer */
+      let audioCtx = null;
+      let anthemRunning = false;
+      let anthemTimer = null;
+      let rafId = null;
+      const canvas = $('anthem-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+
+      function drawIdleWave(phase) {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = anthemRunning ? '#F3D26B' : 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = anthemRunning ? 3 : 2;
+        ctx.beginPath();
+        for (let x = 0; x < canvas.width; x++) {
+          const amp = anthemRunning ? 22 : 6;
+          const y = canvas.height / 2 + Math.sin(x * 0.03 + phase) * amp * Math.sin((x / canvas.width) * Math.PI);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      drawIdleWave(0);
+
+      function stopAnthem() {
+        anthemRunning = false;
+        clearTimeout(anthemTimer);
+        cancelAnimationFrame(rafId);
+        if (audioCtx) {
+          audioCtx.close().catch(() => {});
+          audioCtx = null;
+        }
+        drawIdleWave(0);
+      }
+
+      function playAnthem() {
+        stopAnthem();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { showToast('Web Audio API not supported in this browser'); return; }
+        audioCtx = new AC();
+        anthemRunning = true;
+        const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63];
+        let now = audioCtx.currentTime + 0.05;
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i === notes.length - 1 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.62);
+          now += 0.55;
+        });
+        let phase = 0;
+        const animate = () => {
+          if (!anthemRunning) return;
+          phase += 0.16;
+          drawIdleWave(phase);
+          rafId = requestAnimationFrame(animate);
+        };
+        animate();
+        anthemTimer = setTimeout(stopAnthem, notes.length * 560 + 200);
+        showToast('Playing DAFIQABHAYM');
+      }
+
+      if ($('anthem-play-btn')) $('anthem-play-btn').addEventListener('click', playAnthem);
+      if ($('anthem-stop-btn')) $('anthem-stop-btn').addEventListener('click', stopAnthem);
+
+      /* 5. Deterministic D-R Code SVG Renderer */
+      function renderQR(svgEl, payload, size) {
+        if (!svgEl) return;
+        const n = size || 17;
+        const cell = 170 / n;
+        let seed = hashStr(payload || 'dpay@dafiqstan');
+        let out = '<rect width="170" height="170" fill="#FFFFFF"/>';
+        const finder = (x, y) => {
+          out += `<rect x="${x * cell}" y="${y * cell}" width="${3 * cell}" height="${3 * cell}" rx="3" fill="#071930"/>`;
+          out += `<rect x="${(x + 0.55) * cell}" y="${(y + 0.55) * cell}" width="${1.9 * cell}" height="${1.9 * cell}" rx="2" fill="#FFFFFF"/>`;
+          out += `<rect x="${(x + 1) * cell}" y="${(y + 1) * cell}" width="${cell}" height="${cell}" rx="1" fill="#C8102E"/>`;
+        };
+        finder(0, 0); finder(n - 3, 0); finder(0, n - 3);
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if ((r < 3 && c < 3) || (r < 3 && c >= n - 3) || (r >= n - 3 && c < 3)) continue;
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            if ((seed & 3) > 1) {
+              out += `<rect x="${c * cell + 0.8}" y="${r * cell + 0.8}" width="${cell - 1.6}" height="${cell - 1.6}" rx="1.5" fill="#071930"/>`;
+            }
+          }
+        }
+        svgEl.innerHTML = out;
+      }
+
+      function updateDRCode() {
+        const handle = ($('dr-handle') && $('dr-handle').value.trim()) || 'dpay@dafiqstan';
+        const amt = ($('dr-amount') && $('dr-amount').value.trim()) || '';
+        const payload = amt ? `${handle}|${amt}DFR` : handle;
+        renderQR($('dr-qr-svg'), payload, 17);
+        if ($('dr-qr-caption')) $('dr-qr-caption').textContent = amt ? `${handle} · ${amt} DFR` : handle;
+      }
+      updateDRCode();
+      if ($('dr-gen-btn')) $('dr-gen-btn').addEventListener('click', () => { updateDRCode(); showToast('D-R Code updated'); });
+      if ($('dr-dl-btn')) $('dr-dl-btn').addEventListener('click', () => {
+        const svg = $('dr-qr-svg');
+        if (!svg) return;
+        const blob = new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170">${svg.innerHTML}</svg>`], { type: 'image/svg+xml' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'dafiqstan-dr-code.svg';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('D-R Code SVG downloaded');
+      });
+
+      /* 6. Auto-fill helper from Citizen ID */
+      function latestCitizen() {
+        const db = store.get('dafiqstan_citizens', {});
+        const keys = Object.keys(db);
+        return keys.length ? db[keys[keys.length - 1]] : null;
+      }
+
+      /* 7. DB Account (Dafiqian Bank Account) */
+      const DB_KEY = 'dafiqstan_db_account';
+      let revealCard = false;
+
+      function renderDB() {
+        const acc = store.get(DB_KEY, null);
+        const createView = $('db-create-view');
+        const dashView = $('db-dashboard-view');
+        if (!createView || !dashView) return;
+        if (!acc) {
+          createView.style.display = 'block';
+          dashView.style.display = 'none';
+          return;
+        }
+        createView.style.display = 'none';
+        dashView.style.display = 'block';
+        const cardEl = $('db-virtual-card');
+        if (cardEl) cardEl.classList.toggle('frozen', !!acc.frozen);
+        if ($('db-status-badge')) {
+          $('db-status-badge').textContent = acc.frozen ? 'Frozen' : 'Active';
+          $('db-status-badge').className = 'badge ' + (acc.frozen ? 'badge-crimson' : 'badge-green');
+        }
+        if ($('db-freeze-btn')) $('db-freeze-btn').textContent = acc.frozen ? 'Unfreeze Card' : 'Freeze Card';
+        if ($('db-card-number')) {
+          $('db-card-number').textContent = revealCard
+            ? acc.cardNumber.replace(/(.{4})/g, '$1 ').trim()
+            : `•••• •••• •••• ${acc.cardNumber.slice(-4)}`;
+        }
+        if ($('db-reveal-btn')) $('db-reveal-btn').textContent = revealCard ? 'Hide Card #' : 'Show Card #';
+        if ($('db-card-holder')) $('db-card-holder').textContent = acc.holder;
+        if ($('db-bal-dfr')) $('db-bal-dfr').textContent = Number(acc.balance).toFixed(2);
+        if ($('db-bal-inr')) $('db-bal-inr').textContent = '≈ ₹' + Math.round(acc.balance * RATE).toLocaleString('en-IN') + ' INR';
+        const txs = acc.txs || [];
+        if ($('db-tx-count')) $('db-tx-count').textContent = `${txs.length} ${txs.length === 1 ? 'entry' : 'entries'}`;
+        if ($('db-ledger')) {
+          $('db-ledger').innerHTML = txs.length
+            ? txs.map(t => `<div class="ledger-row"><div><strong>${t.label}</strong><div style="font-size:11px;color:var(--text-subtle);">${t.time}</div></div><strong style="font-family:var(--mono);color:${t.amt >= 0 ? '#047857' : '#C8102E'};">${t.amt >= 0 ? '+' : ''}${t.amt.toFixed(2)} DFR</strong></div>`).join('')
+            : '<div style="font-size:13px;color:var(--text-subtle);">No transactions yet.</div>';
+        }
+      }
+
+      if ($('db-autofill-btn')) $('db-autofill-btn').addEventListener('click', () => {
+        const c = latestCitizen();
+        if (!c) { showToast('Apply for a Citizen ID first'); return; }
+        $('db-holder').value = c.name;
+        $('db-dpi').value = c.name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@dpi';
+        showToast('Auto-filled from Citizen ID');
+      });
+
+      if ($('db-create-form')) $('db-create-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const holder = $('db-holder').value.trim();
+        const type = $('db-type').value;
+        const dpi = $('db-dpi').value.trim();
+        const cardNumber = '4829' + String(Math.floor(100000000000 + Math.random() * 899999999999));
+        store.set(DB_KEY, {
+          holder, type, dpi, cardNumber,
+          balance: 10,
+          frozen: false,
+          txs: [{ label: 'Welcome Credit (DRB)', amt: 10, time: new Date().toLocaleString('en-IN') }]
+        });
+        renderDB();
+        showToast('DB Account Created');
+      });
+
+      if ($('db-reveal-btn')) $('db-reveal-btn').addEventListener('click', () => { revealCard = !revealCard; renderDB(); });
+      if ($('db-freeze-btn')) $('db-freeze-btn').addEventListener('click', () => {
+        const acc = store.get(DB_KEY, null);
+        if (!acc) return;
+        acc.frozen = !acc.frozen;
+        store.set(DB_KEY, acc);
+        renderDB();
+        showToast(acc.frozen ? 'Card frozen' : 'Card unfrozen');
+      });
+      if ($('db-copy-btn')) $('db-copy-btn').addEventListener('click', () => {
+        const acc = store.get(DB_KEY, null);
+        if (!acc) return;
+        copyText(`DAFIQIAN BANK | Holder: ${acc.holder} | DPI: ${acc.dpi} | Card: ${acc.cardNumber} | Balance: ${acc.balance.toFixed(2)} DFR`, 'Account details copied');
+      });
+      if ($('db-stmt-btn')) $('db-stmt-btn').addEventListener('click', () => {
+        const acc = store.get(DB_KEY, null);
+        if (!acc) return;
+        const lines = [
+          'DAFIQIAN BANK (DB) — ACCOUNT STATEMENT',
+          `Holder: ${acc.holder} | Type: ${acc.type} | DPI: ${acc.dpi}`,
+          `Balance: ${acc.balance.toFixed(2)} DFR (≈ ₹${Math.round(acc.balance * RATE).toLocaleString('en-IN')} INR)`,
+          '--------------------------------------------------',
+          ...(acc.txs || []).map(t => `${t.time} | ${t.label} | ${t.amt >= 0 ? '+' : ''}${t.amt.toFixed(2)} DFR`)
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'dafiqstan-db-statement.txt';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Statement downloaded');
+      });
+      if ($('db-close-btn')) $('db-close-btn').addEventListener('click', () => {
+        store.remove(DB_KEY);
+        revealCard = false;
+        renderDB();
+        showToast('DB Account closed');
+      });
+      if ($('db-deposit-form')) $('db-deposit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const acc = store.get(DB_KEY, null);
+        if (!acc) return;
+        const amt = parseFloat($('db-dep-amt').value);
+        if (isNaN(amt) || amt <= 0) return;
+        acc.balance += amt;
+        acc.txs.unshift({ label: 'Deposit to DB Account', amt, time: new Date().toLocaleString('en-IN') });
+        store.set(DB_KEY, acc);
+        e.target.reset();
+        renderDB();
+        showToast(`Deposited ${amt.toFixed(2)} DFR`);
+      });
+      if ($('db-send-form')) $('db-send-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const acc = store.get(DB_KEY, null);
+        if (!acc) return;
+        if (acc.frozen) { showToast('Card is frozen — unfreeze to send'); return; }
+        const to = $('db-send-to').value.trim();
+        const amt = parseFloat($('db-send-amt').value);
+        if (isNaN(amt) || amt <= 0 || amt > acc.balance) { showToast('Insufficient balance'); return; }
+        acc.balance -= amt;
+        acc.txs.unshift({ label: `DPay → ${to}`, amt: -amt, time: new Date().toLocaleString('en-IN') });
+        store.set(DB_KEY, acc);
+        e.target.reset();
+        renderDB();
+        showToast(`Sent ${amt.toFixed(2)} DFR to ${to}`);
+      });
+      renderDB();
+
+      /* 8. Transport, Vehicles & Driver's License Portal */
+      const DL_KEY = 'dafiqstan_driver_license';
+      const RC_KEY = 'dafiqstan_vehicles';
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const panel = $(btn.dataset.tab);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      if ($('dl-autofill-btn')) $('dl-autofill-btn').addEventListener('click', () => {
+        const c = latestCitizen();
+        if (!c) { showToast('Apply for a Citizen ID first'); return; }
+        $('dl-name').value = c.name;
+        $('dl-dob').value = c.dob;
+        showToast('Auto-filled from Citizen ID');
+      });
+      if ($('rc-autofill-btn')) $('rc-autofill-btn').addEventListener('click', () => {
+        const c = latestCitizen();
+        if (!c) { showToast('Apply for a Citizen ID first'); return; }
+        $('rc-owner').value = c.name;
+        showToast('Auto-filled from Citizen ID');
+      });
+
+      function renderDL() {
+        const dl = store.get(DL_KEY, null);
+        if (!$('dl-placeholder') || !$('printable-dl-card') || !$('dl-actions')) return;
+        if (!dl) {
+          $('dl-placeholder').style.display = 'block';
+          $('printable-dl-card').style.display = 'none';
+          $('dl-actions').style.display = 'none';
+          return;
+        }
+        $('dl-placeholder').style.display = 'none';
+        $('printable-dl-card').style.display = 'block';
+        $('dl-actions').style.display = 'flex';
+        $('dl-card-num').textContent = dl.number;
+        $('dl-card-blood').textContent = dl.blood;
+        $('dl-card-name').textContent = dl.name;
+        $('dl-card-dob').textContent = dl.dob;
+        $('dl-card-expiry').textContent = dl.expiry;
+        $('dl-card-addr').textContent = dl.address;
+        $('dl-card-classes').innerHTML = dl.classes.map(c => `<span class="badge badge-gold">${c}</span>`).join('');
+        renderQR($('dl-qr-svg'), dl.number + '|' + dl.name, 11);
+      }
+
+      if ($('dl-form')) $('dl-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const classes = Array.from(document.querySelectorAll('input[name="dl-class"]:checked')).map(c => c.value);
+        if (!classes.length) { showToast('Select at least one license class'); return; }
+        const now = new Date();
+        const exp = new Date(now.getFullYear() + 10, now.getMonth(), now.getDate());
+        const dl = {
+          number: 'DFQ-DL-2026-' + Math.floor(100000 + Math.random() * 899999),
+          name: $('dl-name').value.trim(),
+          dob: $('dl-dob').value,
+          blood: $('dl-blood').value,
+          address: $('dl-address').value.trim(),
+          classes,
+          expiry: exp.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+        };
+        store.set(DL_KEY, dl);
+        renderDL();
+        showToast('Driver’s License Issued: ' + dl.number);
+      });
+      if ($('dl-print-btn')) $('dl-print-btn').addEventListener('click', () => {
+        document.body.classList.remove('print-id');
+        document.body.classList.add('print-dl');
+        window.print();
+        setTimeout(() => document.body.classList.remove('print-dl'), 500);
+      });
+      if ($('dl-copy-btn')) $('dl-copy-btn').addEventListener('click', () => {
+        const dl = store.get(DL_KEY, null);
+        if (dl) copyText(`${dl.number} | ${dl.name} | Classes: ${dl.classes.join(', ')}`, 'License copied');
+      });
+      if ($('dl-delete-btn')) $('dl-delete-btn').addEventListener('click', () => {
+        store.remove(DL_KEY); renderDL(); showToast('Driver’s License deleted');
+      });
+      renderDL();
+
+      function renderGarage() {
+        const list = store.get(RC_KEY, []);
+        if ($('rc-count')) $('rc-count').textContent = `${list.length} ${list.length === 1 ? 'vehicle' : 'vehicles'}`;
+        const el = $('rc-garage');
+        if (!el) return;
+        if (!list.length) {
+          el.innerHTML = '<div style="border:2px dashed var(--border-strong);border-radius:14px;padding:24px;text-align:center;font-size:13px;color:var(--text-subtle);">No vehicles registered yet.</div>';
+          return;
+        }
+        el.innerHTML = list.map((v, i) => `
+          <div style="padding:14px;border-radius:14px;background:var(--bg-alt);border:1px solid var(--border);display:grid;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div class="dfq-plate">
+                <div class="dfq-plate-strip">DFQ</div>
+                <div class="dfq-plate-num">${v.plate}</div>
+              </div>
+              <span class="badge badge-navy">${v.type}</span>
+            </div>
+            <div style="font-size:12.5px;"><strong>${v.model}</strong> · ${v.owner} · ${v.fuel}</div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm rc-copy" data-plate="${v.plate}">Copy Plate</button>
+              <button type="button" class="btn btn-crimson btn-sm rc-del" data-idx="${i}">Remove</button>
+            </div>
+          </div>
+        `).join('');
+        el.querySelectorAll('.rc-copy').forEach(b => b.addEventListener('click', () => copyText(b.dataset.plate, 'Plate copied')));
+        el.querySelectorAll('.rc-del').forEach(b => b.addEventListener('click', () => {
+          const arr = store.get(RC_KEY, []);
+          arr.splice(parseInt(b.dataset.idx, 10), 1);
+          store.set(RC_KEY, arr);
+          renderGarage();
+          showToast('Vehicle removed');
+        }));
+      }
+
+      if ($('rc-form')) $('rc-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        const plate = `DFQ 01 ${letters[Math.floor(Math.random() * letters.length)]}${letters[Math.floor(Math.random() * letters.length)]} ${Math.floor(1000 + Math.random() * 8999)}`;
+        const list = store.get(RC_KEY, []);
+        list.unshift({
+          plate,
+          owner: $('rc-owner').value.trim(),
+          type: $('rc-type').value,
+          fuel: $('rc-fuel').value,
+          model: $('rc-model').value.trim()
+        });
+        store.set(RC_KEY, list);
+        e.target.reset();
+        renderGarage();
+        showToast('Registered: ' + plate);
+      });
+      renderGarage();
+
+      if ($('verify-btn')) $('verify-btn').addEventListener('click', () => {
+        const q = ($('verify-input').value || '').trim().toUpperCase();
+        const out = $('verify-result');
+        if (!out) return;
+        out.style.display = 'block';
+        if (!q) { out.innerHTML = '<div style="font-size:13px;color:var(--crimson);">Enter a license number or DFQ plate.</div>'; return; }
+        const dl = store.get(DL_KEY, null);
+        if (dl && dl.number.toUpperCase() === q) {
+          out.innerHTML = `<div style="padding:14px;border-radius:12px;background:rgba(16,185,129,0.12);font-size:13px;"><strong>✓ Valid Driver's License</strong><br/>${dl.number} · ${dl.name} · Classes: ${dl.classes.join(', ')}</div>`;
+          return;
+        }
+        const v = store.get(RC_KEY, []).find(item => item.plate.toUpperCase() === q);
+        if (v) {
+          out.innerHTML = `<div style="padding:14px;border-radius:12px;background:rgba(16,185,129,0.12);font-size:13px;"><strong>✓ Active Vehicle RC</strong><br/>${v.plate} · ${v.model} · Owner: ${v.owner}</div>`;
+          return;
+        }
+        out.innerHTML = `<div style="padding:12px;border-radius:12px;background:rgba(200,16,46,0.1);font-size:13px;">No active record found for <strong>${q}</strong>.</div>`;
+      });
+
+      /* 9. Citizenship Portal */
+      function renderCitizen(c) {
+        if (!$('cit-placeholder') || !$('printable-id-card') || !$('cit-actions')) return;
+        if (!c) {
+          $('cit-placeholder').style.display = 'block';
+          $('printable-id-card').style.display = 'none';
+          $('cit-actions').style.display = 'none';
+          return;
+        }
+        $('cit-placeholder').style.display = 'none';
+        $('printable-id-card').style.display = 'block';
+        $('cit-actions').style.display = 'flex';
+        $('cit-card-id').textContent = c.id;
+        $('cit-card-name').textContent = c.name;
+        $('cit-card-city').textContent = c.city;
+        $('cit-card-dob').textContent = c.dob;
+        $('cit-card-issued').textContent = 'Issued: ' + c.issued;
+      }
+      renderCitizen(latestCitizen());
+
+      if ($('citizen-form')) $('citizen-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = 'DFQ-2026-' + Math.floor(100000 + Math.random() * 899999);
+        const c = {
+          id,
+          name: $('cit-name').value.trim(),
+          dob: $('cit-dob').value,
+          origin: $('cit-origin').value.trim() || 'Not specified',
+          city: $('cit-city').value,
+          issued: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+          status: 'Approved'
+        };
+        const db = store.get('dafiqstan_citizens', {});
+        db[id] = c;
+        store.set('dafiqstan_citizens', db);
+        $('cit-track-input').value = id;
+        renderCitizen(c);
+        showToast('Citizen ID Issued: ' + id);
+      });
+      if ($('cit-print-btn')) $('cit-print-btn').addEventListener('click', () => {
+        document.body.classList.remove('print-dl');
+        document.body.classList.add('print-id');
+        window.print();
+        setTimeout(() => document.body.classList.remove('print-id'), 500);
+      });
+      if ($('cit-copy-btn')) $('cit-copy-btn').addEventListener('click', () => {
+        const c = latestCitizen();
+        if (c) copyText(`${c.id} | ${c.name} | ${c.city}`, 'Citizen ID copied');
+      });
+      if ($('cit-track-btn')) $('cit-track-btn').addEventListener('click', () => {
+        const id = ($('cit-track-input').value || '').trim().toUpperCase();
+        const out = $('cit-track-result');
+        if (!out) return;
+        out.style.display = 'block';
+        const db = store.get('dafiqstan_citizens', {});
+        const match = db[id];
+        if (match) {
+          out.innerHTML = `<div style="padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.12);"><strong>✓ Approved</strong> — ${match.name} (${match.id}) · ${match.city}</div>`;
+          renderCitizen(match);
+        } else {
+          out.innerHTML = `<div style="padding:10px 12px;border-radius:10px;background:rgba(200,16,46,0.1);">No application found for <strong>${id || 'empty ID'}</strong>.</div>`;
+        }
+      });
+
+      /* 10. Laws Accordion */
+      document.querySelectorAll('.acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
