@@ -2285,20 +2285,20 @@
           : '<div style="font-size:13px;color:var(--text-subtle);">No transactions yet.</div>';
         if (window.__dfqSyncLeaderboard) window.__dfqSyncLeaderboard(false);
       }
-
-      if ($('db-autofill-btn')) $('db-autofill-btn').addEventListener('click', () => {
-        const c = latestCitizen(); if (!c) return showToast('Apply for a Citizen ID first');
-        $('db-holder').value = c.name; $('db-dpi').value = c.name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@dpi';
-      });
-      if ($('db-create-form')) $('db-create-form').addEventListener('submit', (e) => {
+      if ($('db-create-form')) $('db-create-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const holder = $('db-holder').value.trim();
+        const dpi = $('db-dpi').value.trim();
+        if (window.__dfqIsDpiTaken) {
+          const taken = await window.__dfqIsDpiTaken(dpi);
+          if (taken) return showToast('That DPay handle is already taken — choose another');
+        }
         const isTester = holder.toUpperCase() === 'QIFAD';
         const startBal = isTester ? 500000 : 10;
         const payload = {
           holder,
           type: $('db-type').value,
-          dpi: $('db-dpi').value.trim(),
+          dpi,
           cardNumber: '4829' + String(Math.floor(100000000000 + Math.random() * 899999999999)),
           time: formatClock(getSimTime().day, getSimTime().minuteOfDay)
         };
@@ -2906,6 +2906,8 @@
           profile = await window.__dfqLoadProfileCloud(id);
         }
         if (profile) {
+          [DB_KEY, CASH_KEY, JOB_KEY, EDU_KEY, PORT_KEY, STK_HIST_KEY, EMP_HIST_KEY, PROP_KEY, DL_KEY, RC_KEY, HON_KEY, 'dafiqstan_citizens', 'dafiqstan_player_start_day'].forEach(k => store.remove(k));
+          revealCard = false;
           store.set('dafiqstan_active_citizen_id', id);
           if (profile.citizens) store.set('dafiqstan_citizens', profile.citizens);
           if (profile.dbAccount) store.set(DB_KEY, profile.dbAccount);
@@ -2914,6 +2916,7 @@
           if (profile.education) store.set(EDU_KEY, profile.education);
           if (profile.portfolio) store.set(PORT_KEY, profile.portfolio);
           if (Array.isArray(profile.stockHistory)) store.set(STK_HIST_KEY, profile.stockHistory);
+          if (Array.isArray(profile.employmentHistory)) store.set(EMP_HIST_KEY, profile.employmentHistory);
           if (Array.isArray(profile.properties)) store.set(PROP_KEY, profile.properties);
           if (profile.driverLicense) store.set(DL_KEY, profile.driverLicense);
           if (Array.isArray(profile.vehicles)) store.set(RC_KEY, profile.vehicles);
@@ -2923,8 +2926,9 @@
           const cObj = (profile.citizens && profile.citizens[id]) || latestCitizen();
           renderCitizen(cObj);
           renderEducation(); renderJobsList();
-          renderDB(); renderJobUI(); renderStocks(); renderStockHistory(); renderProperties(); renderDL(); renderGarage(); renderHonours();
+          renderDB(); renderJobUI(); renderEmploymentHistory(); renderStocks(); renderStockHistory(); renderProperties(); renderDL(); renderGarage(); renderHonours();
           renderPlayerCompanies();
+          if (typeof renderProfile === 'function') renderProfile(null, '');
           if (window.__dfqRenderLeaderboard) window.__dfqRenderLeaderboard();
           showToast('Restored all data for Citizen ID: ' + id);
           return;
@@ -3180,6 +3184,8 @@
         if (!id) return showToast('Enter your Citizen ID');
         const data = window.__dfqLoadProfileCloud ? await window.__dfqLoadProfileCloud(id) : null;
         if (!data) return showToast('No saved profile found for ' + id);
+        [DB_KEY, CASH_KEY, JOB_KEY, EDU_KEY, PORT_KEY, STK_HIST_KEY, EMP_HIST_KEY, PROP_KEY, DL_KEY, RC_KEY, HON_KEY, 'dafiqstan_citizens', 'dafiqstan_player_start_day'].forEach(k => store.remove(k));
+        revealCard = false;
         store.set(CLOUD_KEY, id);
         if (data.citizens) store.set('dafiqstan_citizens', data.citizens);
         if (data.dbAccount) store.set(DB_KEY, data.dbAccount);
@@ -3198,6 +3204,8 @@
         renderEducation(); renderJobsList();
         renderDB(); renderJobUI(); renderEmploymentHistory(); renderStocks(); renderStockHistory(); renderProperties(); renderDL(); renderGarage(); renderHonours();
         renderPlayerCompanies();
+        if (typeof renderProfile === 'function') renderProfile(null, '');
+        if (window.__dfqRenderLeaderboard) window.__dfqRenderLeaderboard();
         showToast(`Welcome back! Restored data for ${id}`);
       }
       const savedCloudId = store.get(CLOUD_KEY, '');
@@ -3716,6 +3724,27 @@
         return true;
       } catch (e) {
         console.error('Firestore save company error:', e);
+        return false;
+      }
+    };
+
+    window.__dfqIsDpiTaken = async (handle) => {
+      if (!db) return false;
+      const target = String(handle || '').trim().toLowerCase();
+      if (!target) return false;
+      try {
+        const snap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'citizen_profiles'));
+        let taken = false;
+        snap.forEach((d) => {
+          const data = d.data();
+          const dpi = data && data.dbAccount && data.dbAccount.dpi
+            ? String(data.dbAccount.dpi).trim().toLowerCase()
+            : '';
+          if (dpi === target) taken = true;
+        });
+        return taken;
+      } catch (e) {
+        console.error('DPI uniqueness check error:', e);
         return false;
       }
     };
