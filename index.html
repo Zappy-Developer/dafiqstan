@@ -5386,6 +5386,8 @@
     }
 
     let app, auth, db, currentUser = null, lastWrite = 0, cloudRows = [];
+    let firebaseReadyResolve;
+    const firebaseReady = new Promise((resolve) => { firebaseReadyResolve = resolve; });
 
     function renderLeaderboard() {
       const listEl = $('lb-list');
@@ -5475,6 +5477,7 @@
     window.__dfqRenderLeaderboard = renderLeaderboard;
 
     window.__dfqSaveProfileCloud = async (id, payload) => {
+      await firebaseReady;
       if (!db || !id) return false;
       try {
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'citizen_profiles', id), { ...payload, updated_at: Date.now() }, { merge: true });
@@ -5486,10 +5489,20 @@
     };
 
     window.__dfqLoadProfileCloud = async (id) => {
+      await firebaseReady;
       if (!db || !id) return null;
+      const cleanId = String(id).trim();
       try {
-        const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'citizen_profiles', id));
-        return snap.exists() ? { citizenId: snap.id, ...snap.data() } : null;
+        const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'citizen_profiles', cleanId));
+        if (snap.exists()) return { citizenId: snap.id, ...snap.data() };
+        const allSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'citizen_profiles'));
+        let match = null;
+        allSnap.forEach((d) => {
+          if (d.id.toUpperCase() === cleanId.toUpperCase()) {
+            match = { citizenId: d.id, ...d.data() };
+          }
+        });
+        return match;
       } catch (e) {
         console.error('Firestore load profile error:', e);
         return null;
@@ -5497,6 +5510,7 @@
     };
 
     window.__dfqFindProfileByNameCloud = async (nameQuery) => {
+      await firebaseReady;
       if (!db || !nameQuery) return null;
       const target = String(nameQuery).trim().toLowerCase();
       try {
@@ -5684,6 +5698,7 @@
           await signInAnonymously(auth);
         }
         currentUser = auth.currentUser;
+        firebaseReadyResolve();
         if (!currentUser) return;
 
         const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
@@ -5848,36 +5863,6 @@
               showToast(`Applied for a job at ${co.name}!`);
             }));
           }
-          window.__dfqLastCompanies = rows;
-          const jobsCount = $('pco-jobs-count');
-          const jobsList = $('pco-jobs-list');
-          if (jobsCount) jobsCount.textContent = `${sorted.length} compan${sorted.length === 1 ? 'y' : 'ies'}`;
-          if (jobsList && sorted.length) {
-            jobsList.innerHTML = sorted.map(co => `
-              <div class="ledger-row" style="flex-wrap:wrap;">
-                <div>
-                  <strong>${co.name} (${co.symbol})</strong>
-                  <div style="font-size:12px;color:var(--text-subtle);">${co.sector} · Base Pay: ${Number(co.defaultSalary || 200)} DFR/day · Owner: ${co.ownerName || co.ownerId}</div>
-                </div>
-                <button type="button" class="btn btn-primary btn-sm pco-fb-job-apply" data-id="${co.id}">Apply for Job</button>
-              </div>
-            `).join('');
-            jobsList.querySelectorAll('.pco-fb-job-apply').forEach(b => b.addEventListener('click', async () => {
-              const myId = readLS('dafiqstan_active_citizen_id', '');
-              if (!myId) return showToast('Create or log in with a Citizen ID first');
-              const co = sorted.find(x => x.id === b.dataset.id);
-              if (!co) return;
-              if (co.ownerId === myId) return showToast('You already own this company!');
-              const apps = Array.isArray(co.applicants) ? co.applicants : [];
-              if (apps.some(a => a.cid === myId)) return showToast('Already applied to ' + co.name);
-              const cits = readLS('dafiqstan_citizens', {});
-              const myName = (cits[myId] && cits[myId].name) || myId;
-              apps.push({ cid: myId, name: myName, appliedAt: new Date().toLocaleTimeString() });
-              co.applicants = apps;
-              if (window.__dfqSaveCompanyCloud) await window.__dfqSaveCompanyCloud(co);
-              showToast(`Applied for a job at ${co.name}!`);
-            }));
-          }
 
           // Check if the logged-in user was accepted as a worker at any player company
           const myActiveId = readLS('dafiqstan_active_citizen_id', '');
@@ -5990,6 +5975,7 @@
           });
         }
       } catch (e) {
+        firebaseReadyResolve();
         if ($('lb-sync-status')) {
           $('lb-sync-status').textContent = 'Offline / Auth Disabled';
           $('lb-sync-status').className = 'badge badge-crimson';
