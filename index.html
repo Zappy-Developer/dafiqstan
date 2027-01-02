@@ -2403,23 +2403,9 @@
 
       /* 1. Hash Router (Multi-Page SPA) */
       const sections = Array.from(document.querySelectorAll('main > section'));
-      const CITIZEN_REQUIRED_ROUTES = new Set([
-        'economy', 'finance', 'db-account', 'jobs', 'stocks', 'news',
-        'leaderboard', 'properties', 'devices', 'transport', 'profile', 'honours'
-      ]);
-      function hasActiveCitizen() {
-        const activeId = store.get('dafiqstan_active_citizen_id', '');
-        const cits = store.get('dafiqstan_citizens', {});
-        return Boolean((activeId && cits[activeId]) || Object.keys(cits).length > 0);
-      }
       function showRoute(hash) {
         const id = (hash || '#home').replace('#', '');
-        let target = sections.find(s => s.id === id) ? id : 'home';
-        if (CITIZEN_REQUIRED_ROUTES.has(target) && !hasActiveCitizen()) {
-          target = 'citizenship';
-          if (location.hash !== '#citizenship') history.replaceState(null, '', '#citizenship');
-          showToast('Please register or log in with a Citizen ID first to unlock this feature.');
-        }
+        const target = sections.find(s => s.id === id) ? id : 'home';
         sections.forEach(s => s.classList.toggle('page-active', s.id === target));
         document.querySelectorAll('.nav-links a, #mobile-drawer .mobile-grid a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + target));
         const drawer = $('mobile-drawer');
@@ -4215,12 +4201,7 @@
         } else {
           c = latestCitizen();
           acc = store.get(DB_KEY, null);
-          if (!c && !acc) {
-            empty.style.display = 'block';
-            content.style.display = 'none';
-            return;
-          }
-          activeId = store.get('dafiqstan_active_citizen_id', '') || (c ? c.id : '—');
+          activeId = store.get('dafiqstan_active_citizen_id', '') || (c ? c.id : getActiveCitId());
           bankBal = acc ? Number(acc.balance || 0) : 0;
           cashBal = getCashHand();
           port = store.get(PORT_KEY, {});
@@ -4228,7 +4209,10 @@
           dl = store.get(DL_KEY, null);
           vehicles = store.get(RC_KEY, []);
           honours = store.get(HON_KEY, []);
-          if (badgeEl) { badgeEl.textContent = 'Active Citizen'; badgeEl.className = 'badge badge-green'; }
+          if (badgeEl) {
+            badgeEl.textContent = c ? 'Active Citizen' : 'Guest Mode';
+            badgeEl.className = c ? 'badge badge-green' : 'badge badge-soft';
+          }
         }
 
         empty.style.display = 'none';
@@ -4613,7 +4597,14 @@
 
       function getActiveCitId() {
         const c = latestCitizen();
-        return store.get('dafiqstan_active_citizen_id', '') || (c ? c.id : '');
+        const active = store.get('dafiqstan_active_citizen_id', '') || (c ? c.id : '');
+        if (active) return active;
+        let guestId = store.get('dafiqstan_guest_id', '');
+        if (!guestId) {
+          guestId = 'GUEST-' + Math.floor(100000 + Math.random() * 899999);
+          store.set('dafiqstan_guest_id', guestId);
+        }
+        return guestId;
       }
 
       function saveCompaniesLocalAndCloud(list) {
@@ -5058,7 +5049,7 @@
         const myId = getActiveCitId();
         const c = latestCitizen();
         const acc = store.get(DB_KEY, null);
-        if (!myId || !acc) return showToast('Create a Citizen ID and DB Account first');
+        if (!acc) return showToast('Open a DB Account first');
         const coId = $('pco-ma-select') ? $('pco-ma-select').value : '';
         const offerPrice = parseFloat($('pco-ma-price').value);
         if (!coId) return showToast('Select a company to buy');
@@ -5181,13 +5172,13 @@
       async function applyToPlayerCompany(coId) {
         const myId = getActiveCitId();
         const c = latestCitizen();
-        if (!myId) return showToast('Create or log in with a Citizen ID first');
+        const acc = store.get(DB_KEY, null);
         const co = pcoList.find(x => x.id === coId);
         if (!co) return;
         if (co.ownerId === myId) return showToast('You already own this company!');
         const apps = Array.isArray(co.applicants) ? co.applicants : [];
         if (apps.some(a => a.cid === myId)) return showToast('Already applied to ' + co.name);
-        apps.push({ cid: myId, name: c ? c.name : myId, appliedAt: formatClock(getSimTime().day, getSimTime().minuteOfDay) });
+        apps.push({ cid: myId, name: (c && c.name) || (acc && acc.holder) || myId, appliedAt: formatClock(getSimTime().day, getSimTime().minuteOfDay) });
         co.applicants = apps;
         saveCompaniesLocalAndCloud(pcoList);
         if (window.__dfqSaveCompanyCloud) await window.__dfqSaveCompanyCloud(co);
@@ -5200,7 +5191,7 @@
         const myId = getActiveCitId();
         const c = latestCitizen();
         const acc = store.get(DB_KEY, null);
-        if (!myId || !acc) return showToast('Create a Citizen ID and DB Account first');
+        if (!acc) return showToast('Open a DB Account first');
         const name = ($('pco-name').value || '').trim();
         const symbol = ($('pco-symbol').value || '').trim().toUpperCase();
         const sector = $('pco-sector').value;
@@ -5388,7 +5379,10 @@
 
     function getMyId(user) {
       const activeCit = readLS('dafiqstan_active_citizen_id', '');
-      return activeCit || '';
+      if (activeCit) return activeCit;
+      let guestId = readLS('dafiqstan_guest_id', '');
+      if (!guestId && user && user.uid) guestId = user.uid;
+      return guestId || '';
     }
 
     let app, auth, db, currentUser = null, lastWrite = 0, cloudRows = [];
@@ -5801,15 +5795,53 @@
               showToast(`Bought 1 share of ${b.dataset.sym} for ${price.toFixed(2)} DFR!`);
             }));
             top5El.querySelectorAll('.pco-fb-apply').forEach(b => b.addEventListener('click', async () => {
-              const myId = readLS('dafiqstan_active_citizen_id', '');
-              if (!myId) return showToast('Create or log in with a Citizen ID first');
+              let myId = readLS('dafiqstan_active_citizen_id', '') || readLS('dafiqstan_guest_id', '');
+              if (!myId) {
+                myId = 'GUEST-' + Math.floor(100000 + Math.random() * 899999);
+                writeLS('dafiqstan_guest_id', myId);
+              }
               const co = sorted.find(x => x.id === b.dataset.id);
               if (!co) return;
               if (co.ownerId === myId) return showToast('You already own this company!');
               const apps = Array.isArray(co.applicants) ? co.applicants : [];
               if (apps.some(a => a.cid === myId)) return showToast('Already applied to ' + co.name);
               const cits = readLS('dafiqstan_citizens', {});
-              const myName = (cits[myId] && cits[myId].name) || myId;
+              const acc = readLS(DB_KEY, null);
+              const myName = (cits[myId] && cits[myId].name) || (acc && acc.holder) || myId;
+              apps.push({ cid: myId, name: myName, appliedAt: new Date().toLocaleTimeString() });
+              co.applicants = apps;
+              if (window.__dfqSaveCompanyCloud) await window.__dfqSaveCompanyCloud(co);
+              showToast(`Applied for a job at ${co.name}!`);
+            }));
+          }
+          window.__dfqLastCompanies = rows;
+          const jobsCount = $('pco-jobs-count');
+          const jobsList = $('pco-jobs-list');
+          if (jobsCount) jobsCount.textContent = `${sorted.length} compan${sorted.length === 1 ? 'y' : 'ies'}`;
+          if (jobsList && sorted.length) {
+            jobsList.innerHTML = sorted.map(co => `
+              <div class="ledger-row" style="flex-wrap:wrap;">
+                <div>
+                  <strong>${co.name} (${co.symbol})</strong>
+                  <div style="font-size:12px;color:var(--text-subtle);">${co.sector} · Base Pay: ${Number(co.defaultSalary || 200)} DFR/day · Owner: ${co.ownerName || co.ownerId}</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm pco-fb-job-apply" data-id="${co.id}">Apply for Job</button>
+              </div>
+            `).join('');
+            jobsList.querySelectorAll('.pco-fb-job-apply').forEach(b => b.addEventListener('click', async () => {
+              let myId = readLS('dafiqstan_active_citizen_id', '') || readLS('dafiqstan_guest_id', '');
+              if (!myId) {
+                myId = 'GUEST-' + Math.floor(100000 + Math.random() * 899999);
+                writeLS('dafiqstan_guest_id', myId);
+              }
+              const co = sorted.find(x => x.id === b.dataset.id);
+              if (!co) return;
+              if (co.ownerId === myId) return showToast('You already own this company!');
+              const apps = Array.isArray(co.applicants) ? co.applicants : [];
+              if (apps.some(a => a.cid === myId)) return showToast('Already applied to ' + co.name);
+              const cits = readLS('dafiqstan_citizens', {});
+              const acc = readLS(DB_KEY, null);
+              const myName = (cits[myId] && cits[myId].name) || (acc && acc.holder) || myId;
               apps.push({ cid: myId, name: myName, appliedAt: new Date().toLocaleTimeString() });
               co.applicants = apps;
               if (window.__dfqSaveCompanyCloud) await window.__dfqSaveCompanyCloud(co);
